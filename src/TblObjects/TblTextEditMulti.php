@@ -8,7 +8,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\TgLinkPreview;
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.27.01
  */
 final class TblTextEditMulti
 extends TblServerMulti{
@@ -117,7 +117,7 @@ extends TblServerMulti{
     TgLinkPreview|null $LinkPreview = null,
     TblMarkup|null $Markup = null
   ):array{
-    if($Text === null):
+    if(empty($Text)):
       throw new TblException(TblError::MissingParameter, 'Text is required');
     endif;
     if(mb_strlen(strip_tags($Text)) > TgLimits::Text):
