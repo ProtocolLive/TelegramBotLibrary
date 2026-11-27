@@ -8,9 +8,9 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 
 /**
  * @link https://core.telegram.org/bots/api#inputmediaphoto
- * @version 2025.07.04.00
+ * @version 2026.11.27.00
  */
-final class TblMediaPhoto
+final class TblInputMediaPhoto
 extends TblMedia{
   public function __construct(
     public string $Media,
