@@ -1,11 +1,10 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgObjects;
 
 /**
- * @version 2026.04.30.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 final class TgLimits{
   /**
@@ -93,7 +92,7 @@ final class TgLimits{
   /**
    * @link https://core.telegram.org/bots/api#sendpoll
    */
-  public const int PollOptionsMin = 2;
+  public const int PollOptionsMin = 1;
   /**
    * https://core.telegram.org/bots/api#inputpolloption
    */
