@@ -135,6 +135,7 @@ trait TblTextTrait{
     $param['message_thread_id'] = $Thread;
     $param['draft_id'] = $DaftId;
     $param['text'] = $Text;
+    //Similarity code: TgParseMode
     if($Entities instanceof TblEntities):
       $param['entities'] = $Entities->ToArray();
     elseif($ParseMode instanceof TgParseMode):
@@ -220,6 +221,7 @@ trait TblTextTrait{
     $param['receiver_user_id'] = $User;
     $param['ephemeral_message_id'] = $Id;
     $param['text'] = $Text;
+    //Similarity code: TgParseMode
     if($Entities instanceof TblEntities):
       $param['entities'] = $Entities->ToArray();
     elseif($ParseMode instanceof TgParseMode):

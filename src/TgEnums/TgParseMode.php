@@ -27,7 +27,6 @@ enum TgParseMode:string{
     array $Args,
     array &$Params
   ):void{
-    //Similarity code: TblGiftTrait, TgInlineQueryContentText
     if($Args['Entities'] instanceof TblEntities):
       $Params['text_entities'] = $Args['Entities']->ToArray();
     elseif($Args['ParseMode'] instanceof TgParseMode):

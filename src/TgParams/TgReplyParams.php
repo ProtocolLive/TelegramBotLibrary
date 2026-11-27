@@ -61,6 +61,7 @@ class TgReplyParams{
     if(empty($this->Quote) === false):
       $param['quote'] = $this->Quote;
     endif;
+    //Similarity code: TgParseMode
     if($this->Entities instanceof TblEntities):
       $param['entities'] = $this->Entities->ToArray();
     elseif($this->ParseMode instanceof TgParseMode):

@@ -141,6 +141,7 @@ trait TblPollTrait{
     if(empty($Description) === false
     and strlen($Description) <= TgLimits::PollDescription):
       $param['description'] = $Description;
+      //Similarity code: TgParseMode
       if($DescriptionEntities instanceof TblEntities):
         $param['description_entities'] = $DescriptionEntities->ToArray();
       elseif($DescriptionParseMode instanceof TgParseMode):
@@ -163,6 +164,7 @@ trait TblPollTrait{
     endif;
     if($Explanation !== null):
       $param['explanation'] = $Explanation;
+      //Similarity code: TgParseMode
       if($ExplanationEntities instanceof TblEntities):
         $param['explanation_entities'] = $ExplanationEntities->ToArray();
       elseif($ExplanationParseMode instanceof TgParseMode):
