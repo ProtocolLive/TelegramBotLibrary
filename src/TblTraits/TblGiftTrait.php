@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use Exception;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
@@ -18,7 +15,9 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
 };
 
 /**
- * @version 2026.02.09.01
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 trait TblGiftTrait{
   /**
@@ -83,30 +82,31 @@ trait TblGiftTrait{
    * @param TgParseMode $ParseMode Mode for parsing entities in the text. See formatting options for more details. Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, and “custom_emoji” are ignored.
    * @param TblEntities $Entities A JSON-serialized list of special entities that appear in the gift text. It can be specified instead of text_parse_mode. Entities other than “bold”, “italic”, “underline”, “strikethrough”, “spoiler”, and “custom_emoji” are ignored.
    * @return true Returns True on success.
+   * @link https://core.telegram.org/bots/api#sendgift
    */
   public function GiftSend(
-    int $User,
-    int|string $Chat,
     string $Gift,
+    int|null $User = null,
+    int|string|null $Chat = null,
     string|null $Text = null,
     TgParseMode|null $ParseMode = null,
     TblEntities|null $Entities = null,
     bool $Upgrade = false
   ):true{
-    if($User !== null):
+    $param['gift_id'] = $Gift;
+    if($User > 0):
       $param['user_id'] = $User;
-    else:
+    elseif(empty($Chat) === false):
       $param['chat_id'] = $Chat;
     endif;
-    $param['gift_id'] = $Gift;
     if($Text !== null):
       $param['text'] = $Text;
-    endif;
-    if($ParseMode !== null):
-      $param['text_parse_mode'] = $ParseMode->value;
-    endif;
-    if($Entities !== null):
-      $param['entities'] = $Entities->ToArray();
+      if($ParseMode !== null):
+        $param['text_parse_mode'] = $ParseMode->value;
+      endif;
+      if($Entities !== null):
+        $param['entities'] = $Entities->ToArray();
+      endif;
     endif;
     if($Upgrade):
       $param['pay_for_upgrade'] = true;
