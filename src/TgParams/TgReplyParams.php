@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgParams;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblEntities,
@@ -14,7 +11,9 @@ use ProtocolLive\TelegramBotLibrary\TgEnums\{
 use ProtocolLive\TelegramBotLibrary\TgObjects\TgLimits;
 
 /**
- * @version 2026.07.18.01
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 class TgReplyParams{
   /**
@@ -52,36 +51,39 @@ class TgReplyParams{
   }
 
   public function ToArray():array{
+    $param = [];
     if($this->Message > 0):
-      $return['message_id'] = $this->Message;
+      $param['message_id'] = $this->Message;
     endif;
     if(empty($this->Chat) === false):
-      $return['chat_id'] = $this->Chat;
+      $param['chat_id'] = $this->Chat;
     endif;
     if(empty($this->Quote) === false):
-      $return['quote'] = $this->Quote;
+      $param['quote'] = $this->Quote;
     endif;
-    if($this->ParseMode !== null):
-      $return['quote_parse_mode'] = $this->ParseMode->value;
-    endif;
-    if($this->Entities !== null):
-      $return['entities'] = $this->Entities->ToArray();
+    if($this->Entities instanceof TblEntities):
+      $param['entities'] = $this->Entities->ToArray();
+    elseif($this->ParseMode instanceof TgParseMode):
+      if($this->ParseMode === TgParseMode::Markdown2):
+        $param['quote'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $param['quote']);
+      endif;
+      $param['quote_parse_mode'] = $this->ParseMode->value;
     endif;
     if($this->Position >= 0):
-      $return['quote_position'] = $this->Position;
+      $param['quote_position'] = $this->Position;
     endif;
     if($this->SendWithoutReply):
-      $return['allow_sending_without_reply'] = true;
+      $param['allow_sending_without_reply'] = true;
     endif;
     if($this->Checklist > 0):
-      $return['checklist_task_id'] = $this->Checklist;
+      $param['checklist_task_id'] = $this->Checklist;
     endif;
     if(empty($this->PollOption) === false):
-      $return['poll_option_id'] = $this->PollOption;
+      $param['poll_option_id'] = $this->PollOption;
     endif;
     if($this->EphemeralId > 0):
-      $return['ephemeral_message_id'] = $this->EphemeralId;
+      $param['ephemeral_message_id'] = $this->EphemeralId;
     endif;
-    return $return;
+    return $param;
   }
 }

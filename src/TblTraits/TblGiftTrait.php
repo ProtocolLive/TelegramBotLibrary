@@ -17,7 +17,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.27.01
  */
 trait TblGiftTrait{
   /**
@@ -63,11 +63,14 @@ trait TblGiftTrait{
     endif;
     if($Text !== null):
       $param['text'] = $Text;
-      if($ParseMode !== null):
-        $param['text_parse_mode'] = $ParseMode->value;
-      endif;
-      if($Entities !== null):
+      //Similarity code: TgParseMode
+      if($Entities instanceof TblEntities):
         $param['text_entities'] = $Entities->ToArray();
+      elseif($ParseMode instanceof TgParseMode):
+        if($ParseMode === TgParseMode::Markdown2):
+          $param['text'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $param['text']);
+        endif;
+        $param['text_parse_mode'] = $ParseMode->value;
       endif;
     endif;
     return $this->ServerMethod(TgMethods::GiftPremium, $param);
@@ -101,11 +104,14 @@ trait TblGiftTrait{
     endif;
     if($Text !== null):
       $param['text'] = $Text;
-      if($ParseMode !== null):
+      //Similarity code: TgParseMode
+      if($Entities instanceof TblEntities):
+        $param['text_entities'] = $Entities->ToArray();
+      elseif($ParseMode instanceof TgParseMode):
+        if($ParseMode === TgParseMode::Markdown2):
+          $param['text'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $param['text']);
+        endif;
         $param['text_parse_mode'] = $ParseMode->value;
-      endif;
-      if($Entities !== null):
-        $param['entities'] = $Entities->ToArray();
       endif;
     endif;
     if($Upgrade):

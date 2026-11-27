@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgParams;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblEntities,
@@ -12,8 +9,10 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 
 /**
  * Represents a general file to be sent.
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#inputmediadocument
- * @version 2024.07.04.00
+ * @version 2026.11.27.00
  */
 final class TgDocumentGroup{
   /**
@@ -42,15 +41,7 @@ final class TgDocumentGroup{
     if($this->Thumbnail !== null):
       $param['thumb'] = $this->Thumbnail;
     endif;
-    if($this->Caption !== null):
-      $param['caption'] = $this->Caption;
-      if($this->ParseMode !== null):
-        $param['parse_mode'] = $this->ParseMode->value;
-      endif;
-      if($this->Entities !== null):
-        $param['caption_entities'] = $this->Entities->ToArray();
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($this->DisableTypeDetect === false):
       $param['disable_content_type_detection'] = false;
     endif;

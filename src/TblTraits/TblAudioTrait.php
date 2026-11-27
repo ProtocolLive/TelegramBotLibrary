@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use CURLFile;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
@@ -24,7 +21,9 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 };
 
 /**
- * @version 2026.07.14.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 trait TblAudioTrait{
   /**
@@ -34,7 +33,7 @@ trait TblAudioTrait{
    * @param int $Thread Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message will be sent
    * @param string $Caption Audio caption, 0-1024 characters after entities parsing
-   * @param TgParseMode $ParseMode Mode for parsing entities in the audio caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the audio caption. See formatting options for more details.
    * @param TblEntities $Entities A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param int $Duration Duration of the audio in seconds
    * @param string $Performer Performer
@@ -87,16 +86,7 @@ trait TblAudioTrait{
     if(empty($BusinessId) === false):
       $param['business_connection_id'] = $BusinessId;
     endif;
-    if(empty($Caption) === false):
-      TgCaptionable::CheckLimitCaption($Caption);
-      $param['caption'] = $Caption;
-      if($ParseMode !== null):
-        $param['parse_mode'] = $ParseMode;
-      endif;
-      if($Entities !== null):
-        $param['caption_entities'] = $Entities->ToArray();
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($Duration !== null):
       $param['duration'] = $Duration;
     endif;
@@ -146,7 +136,7 @@ trait TblAudioTrait{
    * @param int $Thread Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message will be sent
    * @param string $Caption Audio caption, 0-1024 characters after entities parsing
-   * @param TgParseMode $ParseMode Mode for parsing entities in the audio caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the audio caption. See formatting options for more details.
    * @param TblEntities $Entities A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param int $Duration Duration of the audio in seconds
    * @param bool $DisableNotification Sends the message silently. Users will receive a notification with no sound.
@@ -193,16 +183,7 @@ trait TblAudioTrait{
     if(empty($BusinessId) === false):
       $param['business_connection_id'] = $BusinessId;
     endif;
-    if(empty($Caption) === false):
-      TgCaptionable::CheckLimitCaption($Caption);
-      $param['caption'] = $Caption;
-      if($ParseMode !== null):
-        $param['parse_mode'] = $ParseMode;
-      endif;
-      if($Entities !== null):
-        $param['caption_entities'] = $Entities->ToArray();
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($Duration !== null):
       $param['duration'] = $Duration;
     endif;

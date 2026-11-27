@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use CURLFile;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
@@ -23,7 +20,9 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 };
 
 /**
- * @version 2026.07.14.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 trait TblAnimationTrait{
   /**
@@ -37,7 +36,7 @@ trait TblAnimationTrait{
    * @param int $Height Animation height
    * @param int $Thumbnail Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
    * @param string $Caption Animation caption (may also be used when resending animation by file_id), 0-1024 characters after entities parsing
-   * @param TgParseMode $ParseMode Mode for parsing entities in the animation caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the animation caption. See formatting options for more details.
    * @param TblEntities $Entities A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param bool $Spoiler Pass True if the animation needs to be covered with a spoiler animation
    * @param bool $DisableNotification Sends the message silently. Users will receive a notification with no sound.
@@ -106,19 +105,7 @@ trait TblAnimationTrait{
         $param['thumbnail'] = $Thumbnail;
       endif;
     endif;
-    if(empty($Caption) === false):
-      TgCaptionable::CheckLimitCaption($Caption);
-      $param['caption'] = $Caption;
-      if($ParseMode !== null):
-        $param['parse_mode'] = $ParseMode->value;
-      endif;
-      if($Entities !== null):
-        $param['caption_entities'] = $Entities->toArray();
-      endif;
-      if($CaptionAbove):
-        $param['show_caption_above_media'] = true;
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($Spoiler):
       $param['has_spoiler'] = true;
     endif;

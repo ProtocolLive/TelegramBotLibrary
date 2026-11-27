@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary;
 use CurlFile;
 use ProtocolLive\TelegramBotLibrary\TblEnums\{
@@ -66,7 +63,9 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 };
 
 /**
- * @version 2026.07.16.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 final class TelegramBotLibrary
 extends TblBasics{
@@ -249,7 +248,7 @@ extends TblBasics{
    * @param string $File File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data.
    * @param string $Thumbnail Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file
    * @param string $Caption Document caption (may also be used when resending documents by file_id), 0-1024 characters after entities parsing
-   * @param TgParseMode $ParseMode Mode for parsing entities in the document caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the document caption. See formatting options for more details.
    * @param TblEntities $Entities A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param bool $DisableDetection Disables automatic server-side content type detection for files uploaded using multipart/form-data
    * @param bool $DisableNotification Sends the message silently. Users will receive a notification with no sound.
@@ -275,7 +274,7 @@ extends TblBasics{
     int|null $DirectTopic = null,
     string|null $Thumbnail = null,
     string|null $Caption = null,
-    TgParseMode $ParseMode = TgParseMode::Html,
+    TgParseMode|null $ParseMode = null,
     TblEntities|null $Entities = null,
     bool $DisableDetection = false,
     bool $DisableNotification = false,
@@ -306,16 +305,7 @@ extends TblBasics{
         $param['thumbnail'] = $Thumbnail;
       endif;
     endif;
-    if(empty($Caption) === false):
-      TgCaptionable::CheckLimitCaption($Caption);
-      $param['caption'] = $Caption;
-      if($ParseMode !== null):
-        $param['parse_mode'] = $ParseMode->value;
-      endif;
-      if($Entities !== null):
-        $param['caption_entities'] = $Entities->ToArray();
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($DisableDetection):
       $param['disable_content_type_detection'] = true;
     endif;
@@ -533,7 +523,7 @@ extends TblBasics{
    * @param int $Thread Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
    * @param string $Caption New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept
    * @param TblEntities $Entities A list of special entities that appear in the new caption, which can be specified instead of parse_mode
-   * @param TgParseMode $ParseMode Mode for parsing entities in the new caption.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the new caption.
    * @param bool $DisableNotification Sends the message silently. Users will receive a notification with no sound.
    * @param bool $Protect Protects the contents of the sent message from forwarding and saving
    * @param TgReplyParams $Reply Description of the message to reply to
@@ -573,19 +563,7 @@ extends TblBasics{
     if($Thread !== null):
       $param['message_thread_id'] = $Thread;
     endif;
-    if(empty($Caption) === false):
-      TgCaptionable::CheckLimitCaption($Caption);
-      $param['caption'] = $Caption;
-      if($ParseMode !== null):
-        $param['parse_mode'] = $ParseMode->value;
-      endif;
-      if($Entities !== null):
-        $param['caption_entities'] = $Entities->ToArray();
-      endif;
-      if($CaptionAbove):
-        $param['show_caption_above_media'] = true;
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($DisableNotification):
       $param['disable_notification'] = true;
     endif;

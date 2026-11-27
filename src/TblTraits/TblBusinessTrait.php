@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use CURLFile;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
@@ -34,7 +31,9 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 };
 
 /**
- * @version 2026.02.10.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 trait TblBusinessTrait{
   /**
@@ -80,7 +79,7 @@ trait TblBusinessTrait{
    * @param TgChecklistTask[] $Tasks List of 1-30 tasks in the checklist
    * @param bool $TaskAdd If other users can add tasks to the checklist
    * @param bool $TaskDone If other users can mark tasks as done or not done in the checklist
-   * @param TgParseMode $ParseMode Mode for parsing entities in the title. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the title. See formatting options for more details.
    * @param TblEntities $Entities List of special entities that appear in the title, which can be specified instead of parse_mode. Currently, only bold, italic, underline, strikethrough, spoiler, and custom_emoji entities are allowed.
    * @param TblMarkup|null $Markup A JSON-serialized object for the new inline keyboard for the message
    * @return TgChecklist On success, the edited Message is returned.
@@ -124,12 +123,7 @@ trait TblBusinessTrait{
     if($TaskDone):
       $param['checklist']['others_can_mark_tasks_as_done'] = true;
     endif;
-    if($ParseMode !== null):
-      $param['parse_mode'] = $ParseMode->value;
-    endif;
-    if($Entities !== null):
-      $param['title_entities'] = $Entities->ToArray();
-    endif;
+    TgParseMode::Build(func_get_args(), $param);
     if($Markup !== null):
       $param['reply_markup'] = $Markup->toArray();
     endif;
@@ -195,12 +189,7 @@ trait TblBusinessTrait{
     if($TaskDone):
       $param['checklist']['others_can_mark_tasks_as_done'] = true;
     endif;
-    if($ParseMode !== null):
-      $param['parse_mode'] = $ParseMode->value;
-    endif;
-    if($Entities !== null):
-      $param['title_entities'] = $Entities->ToArray();
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($DisableNotification):
       $param['disable_notification'] = true;
     endif;
@@ -552,7 +541,7 @@ trait TblBusinessTrait{
    * @param int $Id Unique identifier of the story to edit
    * @param TgStoryInputContentPhoto|TgStoryInputContentVideo $Content Content of the story
    * @param string $Caption Caption of the story, 0-2048 characters after entities parsing
-   * @param TgParseMode $ParseMode Mode for parsing entities in the story caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the story caption. See formatting options for more details.
    * @param TblEntities $Entities List of special entities that appear in story caption, which can be specified instead of parse_mode
    * @param TgStoryArea[] $Areas A JSON-serialized list of clickable areas to be shown on the story
    * @return TgStory Returns Story on success.
@@ -571,16 +560,7 @@ trait TblBusinessTrait{
     $param['business_connection_id'] = $BusinessId;
     $param['story_id'] = $Id;
     $param['content'] = $Content->ToArray();
-    if(empty($Caption) === false):
-      TgCaptionable::CheckLimitCaption($Caption);
-      $param['caption'] = $Caption;
-      if($ParseMode !== null):
-        $param['parse_mode'] = $ParseMode->value;
-      endif;
-      if($Entities !== null):
-        $param['caption_entities'] = $Entities->ToArray();
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if(empty($Areas) === false):
       foreach($Areas as &$Area):
         $Area = $Area->ToArray();
@@ -596,7 +576,7 @@ trait TblBusinessTrait{
    * @param TgStoryInputContentPhoto|TgStoryInputContentVideo $Content Content of the story
    * @param int $Period Period after which the story is moved to the archive, in seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400
    * @param string $Caption Caption of the story, 0-2048 characters after entities parsing
-   * @param TgParseMode $ParseMode Mode for parsing entities in the story caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the story caption. See formatting options for more details.
    * @param TblEntities $Entities A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param TgStoryArea[] $Areas A JSON-serialized list of clickable areas to be shown on the story
    * @param bool $Keep To keep the story accessible after it expires
@@ -619,16 +599,7 @@ trait TblBusinessTrait{
     $param['business_connection_id'] = $BusinessId;
     $param['content'] = $Content->ToArray();
     $param['active_period'] = $Period;
-    if(empty($Caption) === false):
-      TgCaptionable::CheckLimitCaption($Caption);
-      $param['caption'] = $Caption;
-      if($ParseMode !== null):
-        $param['parse_mode'] = $ParseMode->value;
-      endif;
-      if($Entities !== null):
-        $param['caption_entities'] = $Entities->ToArray();
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if(empty($Areas) === false):
       foreach($Areas as &$Area):
         $Area = $Area->ToArray();

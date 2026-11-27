@@ -1,9 +1,5 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgParams;
-
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblEntities,
   TblException,
@@ -17,8 +13,10 @@ use ProtocolLive\TelegramBotLibrary\TgInterfaces\{
 use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 
 /**
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#inlinequeryresultphoto
- * @version 2025.07.04.00
+ * @version 2026.11.27.00
  */
 class TgInlineQueryPhoto
 implements TgInlineQueryInterface{
@@ -79,15 +77,7 @@ implements TgInlineQueryInterface{
     if($this->Description !== null):
       $param['description'] = $this->Description;
     endif;
-    if($this->Caption !== null):
-      $param['caption'] = $this->Caption;
-      if($this->ParseMode !== null):
-        $param['parse_mode'] = $this->ParseMode->value;
-      endif;
-      if($this->Entities !== null):
-        $param['caption_entities'] = $this->Entities->ToArray();
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($this->Markup !== null):
       $param['reply_markup'] = $this->Markup->ToArray();
     endif;

@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblObjects;
 use ProtocolLive\TelegramBotLibrary\TblEnums\TblError;
 use ProtocolLive\TelegramBotLibrary\TgEnums\TgParseMode;
@@ -9,7 +6,9 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgLimits;
 use ProtocolLive\TelegramBotLibrary\TgParams\TgLinkPreview;
 
 /**
- * @version 2025.07.04.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 final class TblTextEditMulti
 extends TblServerMulti{
@@ -19,7 +18,7 @@ extends TblServerMulti{
    * @param string $Text New text of the message, 1-4096 characters after entities parsing
    * @param string|null $InlineMessageId Required if chat_id and message_id are not specified. Identifier of the inline message
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message to be edited was sent
-   * @param TgParseMode $ParseMode Mode for parsing entities in the message text.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the message text.
    * @param TblEntities $Entities A list of special entities that appear in message text, which can be specified instead of parse_mode
    * @param TgLinkPreview $LinkPreview Link preview generation options for the message
    * @param TblMarkup $Markup A object for an inline keyboard.
@@ -62,7 +61,7 @@ extends TblServerMulti{
    * @param string $Text New text of the message, 1-4096 characters after entities parsing
    * @param string $InlineMessageId Required if chat_id and message_id are not specified. Identifier of the inline message
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message to be edited was sent
-   * @param TgParseMode $ParseMode Mode for parsing entities in the message text.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the message text.
    * @param TblEntities $Entities A list of special entities that appear in message text, which can be specified instead of parse_mode
    * @param TgLinkPreview $LinkPreview Link preview generation options for the message
    * @param TblMarkup $Markup A object for an inline keyboard.
@@ -100,7 +99,7 @@ extends TblServerMulti{
    * @param string $Text New text of the message, 1-4096 characters after entities parsing
    * @param string|null $InlineMessageId Required if chat_id and message_id are not specified. Identifier of the inline message
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message to be edited was sent
-   * @param TgParseMode $ParseMode Mode for parsing entities in the message text.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the message text.
    * @param TblEntities $Entities A list of special entities that appear in message text, which can be specified instead of parse_mode
    * @param TgLinkPreview $LinkPreview Link preview generation options for the message
    * @param TblMarkup $Markup A object for an inline keyboard.
@@ -143,12 +142,7 @@ extends TblServerMulti{
     if(empty($BusinessId) === false):
       $param['business_connection_id'] = $BusinessId;
     endif;
-    if($ParseMode !== null):
-      $param['parse_mode'] = $ParseMode->value;
-    endif;
-    if($Entities !== null):
-      $param['entities'] = $Entities->ToArray();
-    endif;
+    TgParseMode::Build(func_get_args(), $param);
     if($LinkPreview !== null):
       $param['link_preview_options'] = $LinkPreview->ToArray();
     endif;

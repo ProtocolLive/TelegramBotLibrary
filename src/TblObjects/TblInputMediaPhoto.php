@@ -1,14 +1,13 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblObjects;
 use ProtocolLive\TelegramBotLibrary\TgEnums\TgParseMode;
 use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 
 /**
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#inputmediaphoto
- * @version 2026.11.27.00
+ * @version 2026.11.27.01
  */
 final class TblInputMediaPhoto
 extends TblMedia{
@@ -17,6 +16,7 @@ extends TblMedia{
     public string|null $Caption = null,
     public TgParseMode|null $ParseMode = null,
     public TblEntities|null $Entities = null,
+    public bool $CaptionAbove = false,
     public bool $Spoiler = false
   ){
     TgCaptionable::CheckLimitCaption($Caption);
@@ -25,15 +25,7 @@ extends TblMedia{
   public function ToArray():array{
     $param['type'] = 'photo';
     $param['media'] = $this->Media;
-    if($this->Caption !== null):
-      $param['caption'] = $this->Caption;
-      if($this->ParseMode !== null):
-        $param['parse_mode'] = $this->ParseMode->value;
-      endif;
-      if($this->Entities !== null):
-        $param['caption_entities'] = $this->Entities->ToArray();
-      endif;
-    endif;
+    TgCaptionable::Build($this, $param);
     if($this->Spoiler):
       $param['has_spoiler'] = true;
     endif;

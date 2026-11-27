@@ -1,15 +1,20 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgObjects;
-use ProtocolLive\TelegramBotLibrary\TblObjects\TblException;
+use ProtocolLive\TelegramBotLibrary\TblObjects\{
+  TblEntities,
+  TblException
+};
 use ProtocolLive\TelegramBotLibrary\TgAuxiliary\TgEntity;
-use ProtocolLive\TelegramBotLibrary\TgEnums\TgError;
+use ProtocolLive\TelegramBotLibrary\TgEnums\{
+  TgError,
+  TgParseMode
+};
 
 /**
  * Messages who have a caption
- * @version 2026.04.10.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 abstract readonly class TgCaptionable{
   /**
@@ -33,6 +38,47 @@ abstract readonly class TgCaptionable{
       $entity = new TgEntity($entity);
     endforeach;
     $this->Entities = $Data['caption_entities'] ?? [] ;
+  }
+
+  public static function Build(
+    array|object $Args,
+    array &$Params
+  ):void{
+    if(is_array($Args)):
+      if(empty($Args['Caption']) === false):
+        self::CheckLimitCaption($Args['Caption']);
+        $Params['caption'] = $Args['Caption'];
+        if($Args['Entities'] instanceof TblEntities):
+          $Params['caption_entities'] = $Args['Entities']->ToArray();
+        elseif($Args['ParseMode'] instanceof TgParseMode):
+          //I forgot why this...
+          if($Args['ParseMode'] === TgParseMode::Markdown2):
+            $Params['Text'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $Params['Text']);
+          endif;
+          $Params['parse_mode'] = $Args['ParseMode']->value;
+        endif;
+        if($Args['CaptionAbove']):
+          $Params['show_caption_above_media'] = true;
+        endif;
+      endif;
+    else:
+      if(empty($Args->Caption) === false):
+        self::CheckLimitCaption($Args->Caption);
+        $Params['caption'] = $Args->Caption;
+        if($Args->Entities instanceof TblEntities):
+          $Params['caption_entities'] = $Args->Entities->ToArray();
+        elseif($Args->ParseMode instanceof TgParseMode):
+          //I forgot why this...
+          if($Args->ParseMode === TgParseMode::Markdown2):
+            $Params['Text'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $Params['Text']);
+          endif;
+          $Params['parse_mode'] = $Args->ParseMode->value;
+        endif;
+        if($Args->CaptionAbove):
+          $Params['show_caption_above_media'] = true;
+        endif;
+      endif;
+    endif;
   }
 
   /**

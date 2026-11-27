@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblEntities,
@@ -22,7 +19,9 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
 use ProtocolLive\TelegramBotLibrary\TgParams\TgReplyParams;
 
 /**
- * @version 2026.04.30.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 trait TblPollTrait{
   /**
@@ -115,11 +114,14 @@ trait TblPollTrait{
     if(empty($BusinessId) === false):
       $param['business_connection_id'] = $BusinessId;
     endif;
-    if($ParseMode !== null):
-      $param['question_parse_mode'] = $ParseMode->value;
-    endif;
-    if($Entities !== null):
+    //Similarity code: TgParseMode
+    if($Entities instanceof TblEntities):
       $param['question_entities'] = $Entities->ToArray();
+    elseif($ParseMode instanceof TgParseMode):
+      if($ParseMode === TgParseMode::Markdown2):
+        $param['question'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $param['question']);
+      endif;
+      $param['question_parse_mode'] = $ParseMode->value;
     endif;
     if($Anonymous === false):
       $param['is_anonymous'] = false;
@@ -139,9 +141,13 @@ trait TblPollTrait{
     if(empty($Description) === false
     and strlen($Description) <= TgLimits::PollDescription):
       $param['description'] = $Description;
-      $param['description_parse_mode'] = $DescriptionParseMode->value ;
-      if($DescriptionEntities !== null):
+      if($DescriptionEntities instanceof TblEntities):
         $param['description_entities'] = $DescriptionEntities->ToArray();
+      elseif($DescriptionParseMode instanceof TgParseMode):
+        if($DescriptionParseMode === TgParseMode::Markdown2):
+          $param['description'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $param['description']);
+        endif;
+        $param['description_parse_mode'] = $DescriptionParseMode->value ;
       endif;
     endif;
     if($AddOptions
@@ -157,11 +163,13 @@ trait TblPollTrait{
     endif;
     if($Explanation !== null):
       $param['explanation'] = $Explanation;
-      if($ExplanationParseMode !== null):
-        $param['explanation_parse_mode'] = $ExplanationParseMode->value;
-      endif;
-      if($ExplanationEntities !== null):
+      if($ExplanationEntities instanceof TblEntities):
         $param['explanation_entities'] = $ExplanationEntities->ToArray();
+      elseif($ExplanationParseMode instanceof TgParseMode):
+        if($ExplanationParseMode === TgParseMode::Markdown2):
+          $param['explanation'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $param['explanation']);
+        endif;
+        $param['explanation_parse_mode'] = $ExplanationParseMode->value;
       endif;
     endif;
     if($OpenPeriod !== null):

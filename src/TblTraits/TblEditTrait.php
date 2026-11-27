@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblEntities,
@@ -17,7 +14,9 @@ use ProtocolLive\TelegramBotLibrary\TgInterfaces\TgEditedInterface;
 use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 
 /**
- * @version 2026.07.16.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 trait TblEditTrait{
   /**
@@ -27,7 +26,7 @@ trait TblEditTrait{
    * @param string $InlineMessageId Required if chat_id and message_id are not specified. Identifier of the inline message
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message to be edited was sent
    * @param bool $CaptionAbove If the caption must be shown above the message media. Supported only for animation, photo and video messages.
-   * @param TgParseMode $ParseMode Mode for parsing entities in the message caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the message caption. See formatting options for more details.
    * @param TblEntities $Entities A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param TblMarkup $Markup A JSON-serialized object for an inline keyboard.
    * @link https://core.telegram.org/bots/api#editmessagecaption
@@ -45,9 +44,6 @@ trait TblEditTrait{
   ):TgEditedInterface|true{
     TgCaptionable::CheckLimitCaption($Caption);
     $param['caption'] = $Caption;
-    if($ParseMode !== null):
-      $param['parse_mode'] = $ParseMode->value;
-    endif;
     if(empty($InlineMessageId)):
       $param['chat_id'] = $Chat;
       $param['message_id'] = $Id;
@@ -57,12 +53,7 @@ trait TblEditTrait{
     if(empty($BusinessId) === false):
       $param['business_connection_id'] = $BusinessId;
     endif;
-    if($Entities !== null):
-      $param['caption_entities'] = $Entities->ToArray();
-    endif;
-    if($Markup !== null):
-      $param['reply_markup'] = $Markup->ToArray();
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($CaptionAbove):
       $param['show_caption_above_media'] = true;
     endif;
@@ -97,16 +88,7 @@ trait TblEditTrait{
     $param['chat_id'] = $Chat;
     $param['receiver_user_id'] = $User;
     $param['ephemeral_message_id'] = $Id;
-    if(empty($Caption) === false):
-      TgCaptionable::CheckLimitCaption($Caption);
-      $param['caption'] = $Caption;
-    endif;
-    if($ParseMode !== null):
-      $param['parse_mode'] = $ParseMode->value;
-    endif;
-    if($Entities !== null):
-      $param['caption_entities'] = $Entities->ToArray();
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($Markup !== null):
       $param['reply_markup'] = $Markup->ToArray();
     endif;

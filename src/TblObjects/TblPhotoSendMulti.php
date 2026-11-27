@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblObjects;
 use CURLFile;
 use ProtocolLive\TelegramBotLibrary\TgEnums\TgParseMode;
@@ -12,7 +9,9 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 };
 
 /**
- * @version 2026.07.14.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 final class TblPhotoSendMulti
 extends TblServerMulti{
@@ -38,7 +37,7 @@ extends TblServerMulti{
    * @param int $Thread Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message will be sent
    * @param string $Caption Photo caption (may also be used when resending photos by file_id), 0-1024 characters after entities parsing
-   * @param TgParseMode $ParseMode Mode for parsing entities in the photo caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the photo caption. See formatting options for more details.
    * @param TblEntities $Entities A list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param bool $DisableNotification Sends the message silently. Users will receive a notification with no sound.
    * @param bool $Protect Protects the contents of the sent message from forwarding and saving
@@ -61,7 +60,7 @@ extends TblServerMulti{
     int|null $DirectTopic = null,
     string|null $Caption = null,
     bool $CaptionAbove = false,
-    TgParseMode $ParseMode = TgParseMode::Html,
+    TgParseMode|null $ParseMode = null,
     TblEntities|null $Entities = null,
     bool $DisableNotification = false,
     bool $Protect = false,
@@ -118,7 +117,7 @@ extends TblServerMulti{
    * - Other configurations may work but we can't guarantee that they will.
    * @param int $Thread Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
    * @param string $Caption Photo caption (may also be used when resending photos by file_id), 0-1024 characters after entities parsing
-   * @param TgParseMode $ParseMode Mode for parsing entities in the photo caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the photo caption. See formatting options for more details.
    * @param TblEntities $Entities A list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param bool $DisableNotification Sends the message silently. Users will receive a notification with no sound.
    * @param bool $Protect Protects the contents of the sent message from forwarding and saving
@@ -142,7 +141,7 @@ extends TblServerMulti{
     int|null $DirectTopic = null,
     string|null $Caption = null,
     bool $CaptionAbove = false,
-    TgParseMode $ParseMode = TgParseMode::Html,
+    TgParseMode|null $ParseMode = null,
     TblEntities|null $Entities = null,
     bool $DisableNotification = false,
     bool $Protect = false,
@@ -196,7 +195,7 @@ extends TblServerMulti{
    * @param int $Thread Unique identifier for the target message thread (topic) of the forum; for forum supergroups only
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message will be sent
    * @param string $Caption Photo caption (may also be used when resending photos by file_id), 0-1024 characters after entities parsing
-   * @param TgParseMode $ParseMode Mode for parsing entities in the photo caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the photo caption. See formatting options for more details.
    * @param TblEntities $Entities A list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param bool $DisableNotification Sends the message silently. Users will receive a notification with no sound.
    * @param bool $Protect Protects the contents of the sent message from forwarding and saving
@@ -221,7 +220,7 @@ extends TblServerMulti{
     int|null $DirectTopic = null,
     string|null $Caption = null,
     bool $CaptionAbove = false,
-    TgParseMode $ParseMode = TgParseMode::Html,
+    TgParseMode|null $ParseMode = null,
     TblEntities|null $Entities = null,
     bool $DisableNotification = false,
     bool $Protect = false,
@@ -241,19 +240,7 @@ extends TblServerMulti{
     if($Thread !== null):
       $param['message_thread_id'] = $Thread;
     endif;
-    if(empty($Caption) === false):
-      TgCaptionable::CheckLimitCaption($Caption);
-      $param['caption'] = $Caption;
-      if($ParseMode !== null):
-        $param['parse_mode'] = $ParseMode->value;
-      endif;
-      if($Entities !== null):
-        $param['caption_entities'] = $Entities->ToArray();
-      endif;
-      if($CaptionAbove):
-        $param['show_caption_above_media'] = true;
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($DisableNotification):
       $param['disable_notification'] = true;
     endif;

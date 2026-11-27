@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblBasics,
@@ -10,17 +7,87 @@ use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblMarkup,
   TblPhotoSendMulti
 };
+use ProtocolLive\TelegramBotLibrary\TgAuxiliary\TgEphemeralMessageParameters;
 use ProtocolLive\TelegramBotLibrary\TgEnums\{
   TgMethods,
   TgParseMode
 };
+use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 use ProtocolLive\TelegramBotLibrary\TgObjects\TgPhoto;
+use ProtocolLive\TelegramBotLibrary\TgObjects\TgPhotoLive;
 use ProtocolLive\TelegramBotLibrary\TgParams\TgReplyParams;
 
 /**
- * @version 2026.07.14.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 trait TblPhotoTrait{
+  /**
+   * Use this method to send live photos
+   * @param int|string $Chat Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+   * @param string $PhotoLive Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size. Pass a file_id as String to send a video that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
+   * @param string $Photo The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
+   * @param int|null $Thread Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+   * @param string|null $BusinessId Unique identifier of the business connection on behalf of which the message will be sent
+   * @param string|null $DirectTopicId Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+   * @param string|null $DirectSuggestions A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+   * @param string|null $Caption Live photo caption (may also be used when resending live photos by file_id), 0-1024 characters after entities parsing
+   * @param bool $CaptionAbove If the caption must be shown above the message media
+   * @param TgParseMode $ParseMode Mode for parsing entities in the live photo caption. See formatting options for more details.
+   * @param TblEntities|null $Entities A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+   * @param bool $DisableNotification Sends the message silently. Users will receive a notification with no sound.
+   * @param bool $Protect Protects the contents of the sent message from forwarding and saving
+   * @param bool $Spoiler If the live photo needs to be covered with a spoiler animation
+   * @param bool $AllowPaid Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+   * @param TgReplyParams|null $Reply Description of the message to reply to
+   * @param TblMarkup|null $Markup Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+   * @param string|null $Effect Unique identifier of the message effect to be added to the message; for private chats only
+   * @param int|null $EphemeralUser A JSON-serialized object containing the parameters of the ephemeral message to send
+   * @return TgPhotoLive On success, the sent Message is returned.
+   */
+  public function PhotoLiveSend(
+    string $PhotoLive,
+    string $Photo,
+    int|string|null $Chat,
+    int|null $Thread = null,
+    string|null $BusinessId = null,
+    string|null $DirectTopicId = null,
+    string|null $DirectSuggestions = null,
+    string|null $Caption = null,
+    bool $CaptionAbove = false,
+    TgParseMode $ParseMode = TgParseMode::Html,
+    TblEntities|null $Entities = null,
+    bool $DisableNotification = false,
+    bool $Protect = false,
+    bool $Spoiler = false,
+    bool $AllowPaid = false,
+    TgReplyParams|null $Reply = null,
+    TblMarkup|null $Markup = null,
+    string|null $Effect = null,
+    TgEphemeralMessageParameters|null $Ephemeral = null
+  ):TgPhotoLive{
+    DebugTrace();
+    $param['live_photo'] = $PhotoLive;
+    $param['photo'] = $Photo;
+    if(empty($BusinessId) === false):
+      $param['business_connection_id'] = $BusinessId;
+    endif;
+    if(empty($Chat) === false):
+      $param['chat_id'] = $Chat;
+    endif;
+    if(empty($Thread) === false):
+      $param['message_thread_id'] = $Thread;
+    endif;
+    if(empty($DirectTopicId) === false):
+      $param['direct_messages_topic_id'] = $DirectTopicId;
+    endif;
+    if($DirectTopicId instanceof TgEphemeralMessageParameters):
+      $param['ephemeral_message_parameters'] = $Ephemeral->ToArray();
+    endif;
+    TgCaptionable::Build(func_get_arg(), $param);
+  }
+
   /**
    * Use this method to send photos.
    * @param int|string $Chat Unique identifier for the target chat or username of the target channel (in the format @channelusername)
@@ -43,7 +110,7 @@ trait TblPhotoTrait{
    * @param int $Thread Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message will be sent
    * @param string $Caption Photo caption (may also be used when resending photos by file_id), 0-1024 characters after entities parsing
-   * @param TgParseMode $ParseMode Mode for parsing entities in the photo caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the photo caption. See formatting options for more details.
    * @param TblEntities $Entities A list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param bool $DisableNotification Sends the message silently. Users will receive a notification with no sound.
    * @param bool $Protect Protects the contents of the sent message from forwarding and saving
@@ -65,7 +132,7 @@ trait TblPhotoTrait{
     string|null $BusinessId = null,
     string|null $Caption = null,
     bool $CaptionAbove = false,
-    TgParseMode $ParseMode = TgParseMode::Html,
+    TgParseMode|null $ParseMode = null,
     TblEntities|null $Entities = null,
     bool $DisableNotification = false,
     bool $Protect = false,

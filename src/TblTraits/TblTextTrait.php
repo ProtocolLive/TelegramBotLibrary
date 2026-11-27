@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use ProtocolLive\TelegramBotLibrary\TblEnums\TblError;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
@@ -29,7 +26,9 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 };
 
 /**
- * @version 2026.07.16.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 trait TblTextTrait{
   /**
@@ -136,11 +135,13 @@ trait TblTextTrait{
     $param['message_thread_id'] = $Thread;
     $param['draft_id'] = $DaftId;
     $param['text'] = $Text;
-    if($ParseMode !== null):
-      $param['parse_mode'] = $ParseMode->value;
-    endif;
-    if($Entities !== null):
+    if($Entities instanceof TblEntities):
       $param['entities'] = $Entities->ToArray();
+    elseif($ParseMode instanceof TgParseMode):
+      if($ParseMode === TgParseMode::Markdown2):
+        $param['text'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $param['text']);
+      endif;
+      $param['parse_mode'] = $ParseMode->value;
     endif;
     return $this->ServerMethod(TgMethods::DraftSend, $param);
   }
@@ -152,7 +153,7 @@ trait TblTextTrait{
    * @param string $Text New text of the message, 1-4096 characters after entities parsing
    * @param string|null $InlineMessageId Required if chat_id and message_id are not specified. Identifier of the inline message
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message to be edited was sent
-   * @param TgParseMode $ParseMode Mode for parsing entities in the message text.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the message text.
    * @param TblEntities $Entities A list of special entities that appear in message text, which can be specified instead of parse_mode
    * @param TgLinkPreview $LinkPreview Link preview generation options for the message
    * @param TblMarkup $Markup A object for an inline keyboard.
@@ -219,11 +220,13 @@ trait TblTextTrait{
     $param['receiver_user_id'] = $User;
     $param['ephemeral_message_id'] = $Id;
     $param['text'] = $Text;
-    if($ParseMode !== null):
-      $param['parse_mode'] = $ParseMode->value;
-    endif;
-    if($Entities !== null):
+    if($Entities instanceof TblEntities):
       $param['entities'] = $Entities->ToArray();
+    elseif($ParseMode instanceof TgParseMode):
+      if($ParseMode === TgParseMode::Markdown2):
+        $param['text'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $param['text']);
+      endif;
+      $param['parse_mode'] = $ParseMode->value;
     endif;
     if($LinkPreview !== null):
       $param['link_preview_options'] = $LinkPreview->ToArray();

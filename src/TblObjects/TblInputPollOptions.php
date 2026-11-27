@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblObjects;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblEntities,
@@ -15,8 +12,10 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgLimits;
 
 /**
  * This object contains information about one answer option in a poll to be sent.
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#inputpolloption
- * @version 2025.07.04.00
+ * @version 2026.11.27.00
  */
 final class TblInputPollOptions{
   private array $Options = [];
@@ -52,13 +51,8 @@ final class TblInputPollOptions{
         'Text length exceeds ' . TgLimits::PollOptionText . ' characters'
       );
     endif;
-    $temp = ['text' => $Text];
-    if($ParseMode !== null):
-      $temp['text_parse_mode'] = $ParseMode;
-    endif;
-    if($Entities !== null):
-      $temp['text_entities'] = $Entities->ToArray();
-    endif;
+    $temp['text'] = $Text;
+    TgParseMode::Build(func_get_args(), $temp);
     $this->Options[] = $temp;
   }
 

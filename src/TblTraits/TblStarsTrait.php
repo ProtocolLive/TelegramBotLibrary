@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblEntities,
@@ -28,7 +25,9 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 };
 
 /**
- * @version 2026.02.09.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 trait TblStarsTrait{
   /**
@@ -104,7 +103,7 @@ trait TblStarsTrait{
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message will be sent
    * @param string $Caption Media caption, 0-1024 characters after entities parsing
    * @param bool $CaptionAbove If the caption must be shown above the message media
-   * @param TgParseMode $ParseMode Mode for parsing entities in the media caption. See formatting options for more details.
+   * @param TgParseMode|null $ParseMode Mode for parsing entities in the media caption. See formatting options for more details.
    * @param TblEntities $Entities A list of special entities that appear in the caption, which can be specified instead of parse_mode
    * @param bool $DisableNotification Sends the message silently. Users will receive a notification with no sound.
    * @param bool $Protect Protects the contents of the sent message from forwarding and saving
@@ -150,19 +149,7 @@ trait TblStarsTrait{
     if(empty($BusinessId) === false):
       $param['business_connection_id'] = $BusinessId;
     endif;
-    if(empty($Caption) === false):
-      TgCaptionable::CheckLimitCaption($Caption);
-      $param['caption'] = $Caption;
-      if($ParseMode !== null):
-        $param['parse_mode'] = $ParseMode->value;
-      endif;
-      if($Entities !== null):
-        $param['caption_entities'] = $Entities->ToArray();
-      endif;
-      if($CaptionAbove):
-        $param['show_caption_above_media'] = true;
-      endif;
-    endif;
+    TgCaptionable::Build(func_get_args(), $param);
     if($Thread > 0):
       $param['message_thread_id'] = $Thread;
     endif;

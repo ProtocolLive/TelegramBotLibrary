@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TblObjects;
 use CurlHandle;
 use ProtocolLive\TelegramBotLibrary\TblEnums\{
@@ -60,6 +57,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
   TgPassport,
   TgPhoto,
   TgPhotoEdited,
+  TgPhotoLive,
   TgPoll,
   TgPollAnswer,
   TgPollEdited,
@@ -113,7 +111,9 @@ use ProtocolLive\TelegramBotLibrary\TgService\{
 };
 
 /**
- * @version 2026.05.08.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 abstract class TblBasics{
   protected TblData $BotData;
@@ -280,6 +280,8 @@ abstract class TblBasics{
       return new TgPhoto($Data);
     elseif(isset($Data['delete_chat_photo'])):
       return new TgPhotoDel($Data);
+    elseif(isset($Data['live_photo'])):
+      return new TgPhotoLive($Data);
     elseif(isset($Data['pinned_message'])):
       return new TgPinnedMsg($Data);
     elseif(isset($Data['poll'])):
