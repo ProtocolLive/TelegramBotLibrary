@@ -12,15 +12,20 @@ use ProtocolLive\TelegramBotLibrary\TgEnums\{
   TgMethods,
   TgParseMode
 };
-use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
-use ProtocolLive\TelegramBotLibrary\TgObjects\TgPhoto;
-use ProtocolLive\TelegramBotLibrary\TgObjects\TgPhotoLive;
-use ProtocolLive\TelegramBotLibrary\TgParams\TgReplyParams;
+use ProtocolLive\TelegramBotLibrary\TgObjects\{
+  TgCaptionable,
+  TgPhoto,
+  TgPhotoLive
+};
+use ProtocolLive\TelegramBotLibrary\TgParams\{
+  TgReplyParams,
+  TgSuggestedPostParameters
+};
 
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.27.01
  */
 trait TblPhotoTrait{
   /**
@@ -53,7 +58,7 @@ trait TblPhotoTrait{
     int|null $Thread = null,
     string|null $BusinessId = null,
     string|null $DirectTopicId = null,
-    string|null $DirectSuggestions = null,
+    TgSuggestedPostParameters|null $DirectSuggestions = null,
     string|null $Caption = null,
     bool $CaptionAbove = false,
     TgParseMode $ParseMode = TgParseMode::Html,
@@ -67,7 +72,6 @@ trait TblPhotoTrait{
     string|null $Effect = null,
     TgEphemeralMessageParameters|null $Ephemeral = null
   ):TgPhotoLive{
-    DebugTrace();
     $param['live_photo'] = $PhotoLive;
     $param['photo'] = $Photo;
     if(empty($BusinessId) === false):
@@ -85,7 +89,36 @@ trait TblPhotoTrait{
     if($DirectTopicId instanceof TgEphemeralMessageParameters):
       $param['ephemeral_message_parameters'] = $Ephemeral->ToArray();
     endif;
-    TgCaptionable::Build(func_get_arg(), $param);
+    TgCaptionable::Build(func_get_args(), $param);
+    if($Spoiler):
+      $param['has_spoiler'] = true;
+    endif;
+    if($DisableNotification):
+      $param['disable_notification'] = true;
+    endif;
+    if($Protect):
+      $param['protect_content'] = true;
+    endif;
+    if($AllowPaid):
+      $param['allow_paid_broadcast'] = true;
+    endif;
+    if(empty($Effect) === false):
+      $param['message_effect_id'] = $Effect;
+    endif;
+    if($DirectSuggestions instanceof TgSuggestedPostParameters):
+      $param['suggested_post_parameters'] = $DirectSuggestions->ToArray();
+    endif;
+    if($Reply instanceof TgReplyParams):
+      $param['reply_parameters'] = $Reply->ToArray();
+    endif;
+    if($Markup instanceof TblMarkup):
+      $param['reply_markup'] = $Markup->ToArray();
+    endif;
+    return $this->ServerMethod(
+      TgMethods::PhotoLiveSend,
+      $param,
+      is_file($PhotoLive) or is_file($Photo) ? false : true
+    );
   }
 
   /**

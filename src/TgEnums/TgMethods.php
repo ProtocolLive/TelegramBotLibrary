@@ -1,11 +1,10 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgEnums;
 
 /**
- * @version 2026.07.16.01
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.27.00
  */
 enum TgMethods:string{
   /**
@@ -524,6 +523,10 @@ enum TgMethods:string{
    * @link https://core.telegram.org/bots/api#sendpaidmedia
    */
   case PaidMediaSend = 'sendPaidMedia';
+  /**
+   * @link https://core.telegram.org/bots/api#sendlivephoto
+   */
+  case PhotoLiveSend = 'sendLivePhoto';
   /**
    * @link https://core.telegram.org/bots/api#getmyphoto
    */
