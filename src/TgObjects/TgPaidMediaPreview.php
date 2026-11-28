@@ -1,13 +1,14 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgObjects;
+use ProtocolLive\TelegramBotLibrary\TgInterfaces\TgPaidMediaInterface;
 
 /**
- * @version 2024.07.05.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.28.00
  */
-final readonly class TgPaidMediaPreview{
+final readonly class TgPaidMediaPreview
+implements TgPaidMediaInterface{
   /**
    * Media width as defined by the sender
    */

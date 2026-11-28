@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgObjects;
 use ProtocolLive\TelegramBotLibrary\TgAuxiliary\{
   TgMessageData,
@@ -12,18 +9,22 @@ use ProtocolLive\TelegramBotLibrary\TgInterfaces\{
   TgEventInterface,
   TgForwadableInterface,
   TgMessageInterface,
+  TgPaidMediaInterface,
   TgPollMediaInterface
 };
 
 /**
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#video
- * @version 2026.06.13.00
+ * @version 2026.11.28.00
  */
 readonly class TgVideo
 extends TgCaptionable
 implements TgEventInterface,
 TgForwadableInterface,
 TgMessageInterface,
+TgPaidMediaInterface,
 TgPollMediaInterface{
   /**
    * Can be null in case of command or external reply

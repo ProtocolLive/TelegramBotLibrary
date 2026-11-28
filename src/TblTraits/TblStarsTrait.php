@@ -14,7 +14,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
   TgCaptionable,
   TgChatInviteLink,
   TgLimits,
-  TgPaidMedia,
+  TgPaidMediaInfo,
   TgStarAmount,
   TgStarTransaction
 };
@@ -27,7 +27,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
 trait TblStarsTrait{
   /**
@@ -114,7 +114,7 @@ trait TblStarsTrait{
    * @param int $DirectTopic Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
    * @param TgSuggestedPostParameters $SuggestedPost A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
    * @param int $Thread Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
-   * @return TgPaidMedia The sent Message is returned.
+   * @return TgPaidMediaInfo The sent Message is returned.
    * @throws TblException
    * @link https://core.telegram.org/bots/api#sendpaidmedia
    */
@@ -136,7 +136,7 @@ trait TblStarsTrait{
     TgSuggestedPostParameters|null $SuggestedPost = null,
     TgReplyParams|null $Reply = null,
     TblMarkup|null $Markup = null
-  ):TgPaidMedia{
+  ):TgPaidMediaInfo{
     $param['chat_id'] = $Chat;
     $param['star_count'] = $Price;
     $param['media'] = $Media->ToArray();
@@ -183,7 +183,7 @@ trait TblStarsTrait{
     if($SuggestedPost !== null):
       $param['suggested_post_parameters'] = $SuggestedPost->ToArray();
     endif;
-    return new TgPaidMedia($this->ServerMethod(TgMethods::PaidMediaSend, $param));
+    return new TgPaidMediaInfo($this->ServerMethod(TgMethods::PaidMediaSend, $param));
   }
 
   /**

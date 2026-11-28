@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgObjects;
 use ProtocolLive\TelegramBotLibrary\TgAuxiliary\{
   TgMessageData,
@@ -11,41 +8,42 @@ use ProtocolLive\TelegramBotLibrary\TgEnums\TgPaidMediaType;
 use ProtocolLive\TelegramBotLibrary\TgInterfaces\{
   TgEventInterface,
   TgForwadableInterface,
-  TgMessageInterface
+  TgMessageInterface,
+  TgPaidMediaInterface
 };
 
 /**
+ * Describes the paid media added to a message.
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#paidmediainfo
- * @version 2025.07.04.00
+ * @version 2026.11.28.00
  */
-final readonly class TgPaidMedia
-extends TgCaptionable
+final readonly class TgPaidMediaInfo
 implements TgEventInterface,
 TgForwadableInterface,
 TgMessageInterface{
   public TgMessageData $Data;
-  /**
-   * Caption for the paid media
-   */
-  public string|null $Caption;
   /**
    * The number of Telegram Stars that must be paid to buy access to the media
    */
   public int $Price;
   /**
    * Information about the paid media
-   * @var TgVideo[]|TgPhotoSize[]|TgPaidMediaPreview[]
+   * @var TgPaidMediaInterface[]
    */
   public array $Medias;
 
   public function __construct(
     array $Data
   ){
-    parent::__construct($Data);
     $this->Data = new TgMessageData($Data);
     $this->Price = $Data['paid_media']['star_count'];
+
     foreach($Data['paid_media']['paid_media'] as &$media):
-      if($media['type'] === TgPaidMediaType::Photo->value):
+      if($media['type'] === TgPaidMediaType::PhotoLive->value):
+        $media = new TgPhotoLive($media['live_photo']);
+      elseif($media['type'] === TgPaidMediaType::Photo->value):
         foreach($media['photo'] as &$photo):
           $photo = new TgPhotoSize($photo);
         endforeach;
