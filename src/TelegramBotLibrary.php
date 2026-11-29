@@ -10,6 +10,7 @@ use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblData,
   TblEntities,
   TblException,
+  TblInputMediaPhotoLive,
   TblMarkup
 };
 use ProtocolLive\TelegramBotLibrary\TblTraits\{
@@ -41,6 +42,7 @@ use ProtocolLive\TelegramBotLibrary\TgEnums\{
 };
 use ProtocolLive\TelegramBotLibrary\TgInterfaces\{
   TgInlineQueryInterface,
+  TgInputMediaInterface,
   TgMessageInterface
 };
 use ProtocolLive\TelegramBotLibrary\TgObjects\{
@@ -53,19 +55,15 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
   TgSticker
 };
 use ProtocolLive\TelegramBotLibrary\TgParams\{
-  TgAudioGroup,
-  TgDocumentGroup,
   TgInlineQueryResults,
-  TgPhotoGroup,
   TgReplyParams,
-  TgSuggestedPostParameters,
-  TgVideoGroup
+  TgSuggestedPostParameters
 };
 
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
 final class TelegramBotLibrary
 extends TblBasics{
@@ -371,7 +369,7 @@ extends TblBasics{
 
   /**
    * Use this method to send a group of photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type.
-   * @param TgAudioGroup[]|TgDocumentGroup[]|TgPhotoGroup[]|TgVideoGroup[] $Objects
+   * @param TgInputMediaInterface[] $Objects
    * @param int $Thread Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message will be sent
    * @param bool $DisableNotification Sends messages silently. Users will receive a notification with no sound.
@@ -422,7 +420,7 @@ extends TblBasics{
       $param['direct_messages_topic_id'] = $DirectTopic;
     endif;
     $param['reply_parameters'] = $Reply->ToArray();
-    $this->ServerMethod(TgMethods::GroupSend, $param);
+    $this->ServerMethod(TgMethods::GroupSend, $param, false);
   }
 
   /**

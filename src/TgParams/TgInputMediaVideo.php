@@ -5,6 +5,7 @@ use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblException
 };
 use ProtocolLive\TelegramBotLibrary\TgEnums\TgParseMode;
+use ProtocolLive\TelegramBotLibrary\TgInterfaces\TgInputMediaInterface;
 use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 
 /**
@@ -12,11 +13,12 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#inputmediavideo
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
-final class TgVideoGroup{
+final class TgInputMediaVideo
+implements TgInputMediaInterface{
   /**
-   * @param string $Document File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name.
+   * @param string $Video File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name.
    * @param string $Thumbnail Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>.
    * @param string $Caption Optional. Caption of the document to be sent, 0-1024 characters after entities parsing
    * @param TgParseMode|null $ParseMode Optional. Mode for parsing entities in the document caption. See formatting options for more details.
@@ -31,7 +33,7 @@ final class TgVideoGroup{
    * @throws TblException
    */
   public function __construct(
-    public string $Document,
+    public string $Video,
     public string|null $Thumbnail = null,
     public string|null $Caption = null,
     public string|null $Cover = null,
@@ -49,7 +51,7 @@ final class TgVideoGroup{
 
   public function ToArray():array{
     $param['type'] = 'video';
-    $param['media'] = $this->Document;
+    $param['media'] = $this->Video;
     if($this->Thumbnail !== null):
       $param['thumb'] = $this->Thumbnail;
     endif;

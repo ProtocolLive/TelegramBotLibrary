@@ -10,13 +10,16 @@ use ProtocolLive\TelegramBotLibrary\TgEnums\{
   TgMethods,
   TgParseMode
 };
-use ProtocolLive\TelegramBotLibrary\TgInterfaces\TgEditedInterface;
+use ProtocolLive\TelegramBotLibrary\TgInterfaces\{
+  TgEditedInterface,
+  TgInputMediaInterface
+};
 use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
 trait TblEditTrait{
   /**
@@ -159,23 +162,22 @@ trait TblEditTrait{
 
   /**
    * Use this method to edit animation, audio, document, photo, or video messages, or to add media to text messages. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
+   * @param TgInputMediaInterface $Media A JSON-serialized object for a new media content of the message
    * @param int $Chat Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target channel (in the format @channelusername)
    * @param int $Id Required if inline_message_id is not specified. Identifier of the message to edit
-   * @param string $InlineIdRequired Required if chat_id and message_id are not specified. Identifier of the inline message
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message to be edited was sent
-   * @param TblMedia $Media A JSON-serialized object for a new media content of the message
    * @param TblMarkup $Markup A JSON-serialized object for a new inline keyboard.
    * @return TgEditedInterface|true On success, if the edited message is not an inline message, the edited Message is returned, otherwise True is returned.
    * @throws TblException
    * @link https://core.telegram.org/bots/api#editmessagemedia
    */
   public function MediaEdit(
-    TblMedia $Media,
-    int|null $Chat = null,
-    int|null $Id = null,
-    string|null $InlineMessageId = null,
-    string|null $BusinessId = null,
-    TblMarkup|null $Markup = null
+    TgInputMediaInterface $Media,//
+    int|null $Chat = null,//
+    int|null $Id = null,//
+    string|null $InlineMessageId = null,//
+    string|null $BusinessId = null,//
+    TblMarkup|null $Markup = null//
   ):TgEditedInterface|true{
     if(empty($IdInline)):
       $param['chat_id'] = $Chat;
@@ -193,9 +195,8 @@ trait TblEditTrait{
     $return = parent::ServerMethod(TgMethods::MediaEdit, $param);
     if($return === true):
       return true;
-    else:
-      return parent::DetectMessageEdited($return);
     endif;
+    return parent::DetectMessageEdited($return);
   }
 
   /**
