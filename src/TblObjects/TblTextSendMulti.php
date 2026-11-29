@@ -12,7 +12,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
 final class TblTextSendMulti
 extends TblServerMulti{
@@ -180,7 +180,7 @@ extends TblServerMulti{
     if($Thread !== null):
       $param['message_thread_id'] = $Thread;
     endif;
-    TgParseMode::Build(func_get_args(), $param);
+    TgParseMode::Build(get_defined_vars(), $param);
     if($LinkPreview !== null):
       $param['link_preview_options'] = $LinkPreview->ToArray();
     endif;
