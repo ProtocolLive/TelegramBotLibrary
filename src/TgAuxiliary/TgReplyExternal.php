@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgAuxiliary;
 use ProtocolLive\TelegramBotLibrary\TgEnums\TgChatType;
 use ProtocolLive\TelegramBotLibrary\TgInterfaces\TgMessageInterface;
@@ -15,6 +12,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
   TgLocation,
   TgPaidMedia,
   TgPhoto,
+  TgPhotoLive,
   TgPoll,
   TgSticker,
   TgUser,
@@ -30,9 +28,11 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
  * @param int|null $Message Null if user are public forwards
  * @param array|TgAudio|null $Object Array for photos
  * @param string|null $Signature In case of sender is a channel
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#externalreplyinfo
  * @link https://core.telegram.org/bots/api#messageorigin
- * @version 2025.07.03.00
+ * @version 2026.11.28.00
  */
 final readonly class TgReplyExternal{
   public TgUser|TgChat|string $User;
@@ -62,6 +62,8 @@ final readonly class TgReplyExternal{
 
     if(isset($Data['photo'])):
       $this->Object = new TgPhoto($Data);
+    elseif(isset($Data['live_photo'])):
+      $this->Object = new TgPhotoLive($Data);
     elseif(isset($Data['audio'])):
       $this->Object = new TgAudio($Data['audio']);
     elseif(isset($Data['checklist'])):
