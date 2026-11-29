@@ -1,15 +1,23 @@
 <?php
 namespace ProtocolLive\TelegramBotLibrary\TgObjects;
 use ProtocolLive\TelegramBotLibrary\TgAuxiliary\TgPhotoSize;
+use ProtocolLive\TelegramBotLibrary\TgInterfaces\{
+  TgEventInterface,
+  TgForwadableInterface,
+  TgMessageInterface
+};
 
 /**
  * This object represents a live photo.
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#livephoto
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
-final readonly class TgPhotoLive{
+final class TgPhotoLive
+implements TgEventInterface,
+TgForwadableInterface,
+TgMessageInterface{
   /**
    * Available sizes of the corresponding static photo
    * @var TgPhotoSize[]|null $Photos
