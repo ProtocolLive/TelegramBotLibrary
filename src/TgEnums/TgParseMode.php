@@ -7,7 +7,7 @@ use ProtocolLive\TelegramBotLibrary\TblObjects\TblEntities;
 
 /**
  * @link https://core.telegram.org/bots/api#formatting-options
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
 enum TgParseMode:string{
   /**
@@ -27,9 +27,9 @@ enum TgParseMode:string{
     array $Args,
     array &$Params
   ):void{
-    if($Args['Entities'] instanceof TblEntities):
+    if(($Args['Entities'] ?? null) instanceof TblEntities):
       $Params['text_entities'] = $Args['Entities']->ToArray();
-    elseif($Args['ParseMode'] instanceof TgParseMode):
+    elseif(($Args['ParseMode'] ?? null) instanceof TgParseMode):
       //I forgot why this...
       if($Args['ParseMode'] === TgParseMode::Markdown2):
         $Params['caption'] = preg_replace('/([>#+\-={}.!])/', '\\\\$1', $Params['caption']);
