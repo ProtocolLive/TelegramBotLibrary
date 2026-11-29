@@ -14,7 +14,7 @@ use ProtocolLive\TelegramBotLibrary\TgEnums\{
  * Messages who have a caption
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
 abstract readonly class TgCaptionable{
   /**
@@ -40,6 +40,9 @@ abstract readonly class TgCaptionable{
     $this->Entities = $Data['caption_entities'] ?? [] ;
   }
 
+  /**
+   * @param array|object $Args Use get_defined_vars() for array
+   */
   public static function Build(
     array|object $Args,
     array &$Params

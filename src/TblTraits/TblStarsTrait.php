@@ -28,7 +28,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.28.01
+ * @version 2026.11.28.02
  */
 trait TblStarsTrait{
   /**
@@ -152,7 +152,7 @@ trait TblStarsTrait{
     if(empty($BusinessId) === false):
       $param['business_connection_id'] = $BusinessId;
     endif;
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if($Thread > 0):
       $param['message_thread_id'] = $Thread;
     endif;

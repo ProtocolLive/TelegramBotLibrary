@@ -22,7 +22,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
 trait TblAnimationTrait{
   /**
@@ -105,7 +105,7 @@ trait TblAnimationTrait{
         $param['thumbnail'] = $Thumbnail;
       endif;
     endif;
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if($Spoiler):
       $param['has_spoiler'] = true;
     endif;

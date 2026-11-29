@@ -13,7 +13,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#inputmediadocument
- * @version 2026.11.28.00
+ * @version 2026.11.28.01
  */
 final class TgInputMediaDocument
 implements TgInputMediaInterface{
@@ -43,7 +43,7 @@ implements TgInputMediaInterface{
     if($this->Thumbnail !== null):
       $param['thumb'] = $this->Thumbnail;
     endif;
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if($this->DisableTypeDetect === false):
       $param['disable_content_type_detection'] = false;
     endif;

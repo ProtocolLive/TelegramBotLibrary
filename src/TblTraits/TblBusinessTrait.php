@@ -33,7 +33,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
 trait TblBusinessTrait{
   /**
@@ -189,7 +189,7 @@ trait TblBusinessTrait{
     if($TaskDone):
       $param['checklist']['others_can_mark_tasks_as_done'] = true;
     endif;
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if($DisableNotification):
       $param['disable_notification'] = true;
     endif;
@@ -560,7 +560,7 @@ trait TblBusinessTrait{
     $param['business_connection_id'] = $BusinessId;
     $param['story_id'] = $Id;
     $param['content'] = $Content->ToArray();
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if(empty($Areas) === false):
       foreach($Areas as &$Area):
         $Area = $Area->ToArray();
@@ -599,7 +599,7 @@ trait TblBusinessTrait{
     $param['business_connection_id'] = $BusinessId;
     $param['content'] = $Content->ToArray();
     $param['active_period'] = $Period;
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if(empty($Areas) === false):
       foreach($Areas as &$Area):
         $Area = $Area->ToArray();

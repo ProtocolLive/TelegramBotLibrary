@@ -25,7 +25,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.01
+ * @version 2026.11.28.00
  */
 trait TblPhotoTrait{
   /**
@@ -89,7 +89,7 @@ trait TblPhotoTrait{
     if($DirectTopicId instanceof TgEphemeralMessageParameters):
       $param['ephemeral_message_parameters'] = $Ephemeral->ToArray();
     endif;
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if($Spoiler):
       $param['has_spoiler'] = true;
     endif;

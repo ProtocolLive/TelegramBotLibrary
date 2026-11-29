@@ -16,7 +16,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#inlinequeryresultphoto
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
 class TgInlineQueryPhoto
 implements TgInlineQueryInterface{
@@ -77,7 +77,7 @@ implements TgInlineQueryInterface{
     if($this->Description !== null):
       $param['description'] = $this->Description;
     endif;
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if($this->Markup !== null):
       $param['reply_markup'] = $this->Markup->ToArray();
     endif;

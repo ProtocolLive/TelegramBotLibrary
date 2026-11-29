@@ -13,7 +13,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#inputmediavideo
- * @version 2026.11.28.00
+ * @version 2026.11.28.01
  */
 final class TgInputMediaVideo
 implements TgInputMediaInterface{
@@ -55,7 +55,7 @@ implements TgInputMediaInterface{
     if($this->Thumbnail !== null):
       $param['thumb'] = $this->Thumbnail;
     endif;
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if($this->Width !== null):
       $param['width'] = $this->Width;
     endif;

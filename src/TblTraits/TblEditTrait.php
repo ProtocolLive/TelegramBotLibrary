@@ -19,7 +19,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.28.00
+ * @version 2026.11.28.01
  */
 trait TblEditTrait{
   /**
@@ -56,7 +56,7 @@ trait TblEditTrait{
     if(empty($BusinessId) === false):
       $param['business_connection_id'] = $BusinessId;
     endif;
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if($CaptionAbove):
       $param['show_caption_above_media'] = true;
     endif;
@@ -91,7 +91,7 @@ trait TblEditTrait{
     $param['chat_id'] = $Chat;
     $param['receiver_user_id'] = $User;
     $param['ephemeral_message_id'] = $Id;
-    TgCaptionable::Build(func_get_args(), $param);
+    TgCaptionable::Build(get_defined_vars(), $param);
     if($Markup !== null):
       $param['reply_markup'] = $Markup->ToArray();
     endif;
