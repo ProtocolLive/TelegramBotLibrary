@@ -10,6 +10,7 @@ use ProtocolLive\TelegramBotLibrary\TgEnums\{
   TgMethods,
   TgParseMode
 };
+use ProtocolLive\TelegramBotLibrary\TgInterfaces\TgPaidMediaInterface;
 use ProtocolLive\TelegramBotLibrary\TgObjects\{
   TgCaptionable,
   TgChatInviteLink,
@@ -27,7 +28,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.28.00
+ * @version 2026.11.28.01
  */
 trait TblStarsTrait{
   /**
@@ -99,7 +100,7 @@ trait TblStarsTrait{
    * Use this method to send paid media to channel chats.
    * @param int|string $Chat Unique identifier for the target chat or username of the target channel (in the format @channelusername)
    * @param int $Price The number of Telegram Stars that must be paid to buy access to the media
-   * @param TgPaidMedias $Media An object describing the media to be sent; up to 10 items
+   * @param TgPaidMediaInterface[] $Medias An object describing the media to be sent; up to 10 items
    * @param string $BusinessId Unique identifier of the business connection on behalf of which the message will be sent
    * @param string $Caption Media caption, 0-1024 characters after entities parsing
    * @param bool $CaptionAbove If the caption must be shown above the message media
@@ -121,7 +122,7 @@ trait TblStarsTrait{
   public function MediaPaidSend(
     int|string $Chat,
     int $Price,
-    TgPaidMedias $Media,
+    array $Medias,
     int|null $Thread = null,
     string|null $Payload = null,
     string|null $BusinessId = null,
@@ -139,13 +140,15 @@ trait TblStarsTrait{
   ):TgPaidMediaInfo{
     $param['chat_id'] = $Chat;
     $param['star_count'] = $Price;
-    $param['media'] = $Media->ToArray();
-    if(count($param['media']) > TgLimits::MediaGroup):
+    if(count($Medias) > TgLimits::PaidMedia):
       throw new TblException(
-        TgError::LimitMediaGroup,
-        'The maximum number of media items in group is ' . TgLimits::MediaGroup
+        TgError::LimitPaidMedia,
+        'Paid media are limited up to ' . TgLimits::PaidMedia
       );
     endif;
+    foreach($Medias as $media):
+      $param['media'][] = $media->ToArray();
+    endforeach;
     if(empty($BusinessId) === false):
       $param['business_connection_id'] = $BusinessId;
     endif;

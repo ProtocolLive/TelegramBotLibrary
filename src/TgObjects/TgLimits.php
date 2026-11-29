@@ -4,7 +4,7 @@ namespace ProtocolLive\TelegramBotLibrary\TgObjects;
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.28.00
  */
 final class TgLimits{
   /**
@@ -73,6 +73,10 @@ final class TgLimits{
    * @link https://core.telegram.org/bots/api#setmyname
    */
   public const int Name = 64;
+  /**
+   * @link https://core.telegram.org/bots/api#sendpaidmedia
+   */
+  public const int PaidMedia = 10;
   /**
    * @link https://core.telegram.org/bots/api#sendpaidmedia
    */

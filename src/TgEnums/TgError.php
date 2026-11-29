@@ -1,11 +1,10 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgEnums;
 
 /**
- * @version 2026.05.08.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.11.28.00
  */
 enum TgError{
   case Admin;
@@ -96,6 +95,10 @@ enum TgError{
    * @link https://core.telegram.org/bots/api#sendmediagroup
    */
   case LimitMediaGroup;
+  /**
+   * @link https://core.telegram.org/bots/api#sendpaidmedia
+   */
+  case LimitPaidMedia;
   /**
    * @link https://core.telegram.org/bots/api#sendpaidmedia
    */
