@@ -24,6 +24,7 @@ use ProtocolLive\TelegramBotLibrary\TblTraits\{
   TblGiftTrait,
   TblInvoiceTrait,
   TblLocationTrait,
+  TblManagedBot,
   TblMyTrait,
   TblPhotoTrait,
   TblPollTrait,
@@ -62,7 +63,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.28.01
+ * @version 2026.11.29.00
  */
 final class TelegramBotLibrary
 extends TblBasics{
@@ -77,6 +78,7 @@ extends TblBasics{
   use TblGiftTrait;
   use TblInvoiceTrait;
   use TblLocationTrait;
+  use TblManagedBot;
   use TblMyTrait;
   use TblPollTrait;
   use TblPhotoTrait;

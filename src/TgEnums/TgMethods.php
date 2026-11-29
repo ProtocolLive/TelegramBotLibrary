@@ -4,7 +4,7 @@ namespace ProtocolLive\TelegramBotLibrary\TgEnums;
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.29.00
  */
 enum TgMethods:string{
   /**
@@ -216,6 +216,10 @@ enum TgMethods:string{
    */
   case ChatPerm = 'setChatPermissions';
   /**
+   * @link https://core.telegram.org/bots/api#getuserpersonalchatmessages
+   */
+  case ChatPersonalMessagesGet = 'getUserPersonalChatMessages';
+  /**
    * @link https://core.telegram.org/bots/api#deletechatphoto
    */
   case ChatPhotoDel = 'deleteChatPhoto';
@@ -419,6 +423,14 @@ enum TgMethods:string{
    * @link https://core.telegram.org/bots/api#editmessagelivelocation
    */
   case LocationStop = 'stopMessageLiveLocation';
+  /**
+   * @link https://core.telegram.org/bots/api#getmanagedbotaccesssettings
+   */
+  case ManagedBotAccessSettingsGet = 'getManagedBotAccessSettings';
+  /**
+   * @link https://core.telegram.org/bots/api#setmanagedbotaccesssettings
+   */
+  case ManagedBotAccessSettingsSet = 'setManagedBotAccessSettings';
   /**
    * @link https://core.telegram.org/bots/api#getmanagedbottoken
    */

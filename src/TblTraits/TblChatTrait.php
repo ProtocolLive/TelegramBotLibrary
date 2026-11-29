@@ -4,6 +4,7 @@
 
 namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use CURLFile;
+use ProtocolLive\TelegramBotLibrary\TblObjects\TblBasics;
 use ProtocolLive\TelegramBotLibrary\TblObjects\TblException;
 use ProtocolLive\TelegramBotLibrary\TgEnums\{
   TgChatAction,
@@ -11,6 +12,7 @@ use ProtocolLive\TelegramBotLibrary\TgEnums\{
   TgJoinQueryAnswerResult,
   TgMethods
 };
+use ProtocolLive\TelegramBotLibrary\TgInterfaces\TgMessageInterface;
 use ProtocolLive\TelegramBotLibrary\TgObjects\{
   TgChat,
   TgChatBoost,
@@ -22,7 +24,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
 };
 
 /**
- * @version 2026.06.11.00
+ * @version 2026.11.29.00
  */
 trait TblChatTrait{
   /**
@@ -487,6 +489,26 @@ trait TblChatTrait{
       $param['use_independent_chat_permissions'] = true;
     endif;
     return $this->ServerMethod(TgMethods::ChatMemberPerm, $param);
+  }
+
+  /**
+   * Use this method to get the last messages from the personal chat (i.e., the chat currently added to their profile) of a given user
+   * @param int $User Unique identifier for the target user
+   * @param int $Limit The maximum number of messages to return; 1-20
+   * @return TgMessageInterface[] On success, an Array of Message objects is returned.
+   * @link https://core.telegram.org/bots/api#getuserpersonalchatmessages
+   */
+  public function ChatPersonalMessagesGet(
+    int $User,
+    int $Limit
+  ):array{
+    $param['user_id'] = $User;
+    $param['limit'] = $Limit;
+    $return = $this->ServerMethod(TgMethods::ChatPersonalMessagesGet, $param);
+    foreach($return as &$msg):
+      $msg = TblBasics::DetectMessage($msg);
+    endforeach;
+    return $return;
   }
 
   /**
