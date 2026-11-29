@@ -28,7 +28,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.29.00
  */
 trait TblTextTrait{
   /**
@@ -100,31 +100,29 @@ trait TblTextTrait{
   }
 
   /**
-   * Use this method to stream a partial message to a user while the message is being generated
+   * Use this method to stream a partial message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30-second preview - once the output is finalized, you must call sendMessage with the complete message to persist it in the user's chat.
    * @param int $Chat Unique identifier for the target private chat
-   * @param int $DaftId Unique identifier of the message draft; must be non-zero. Changes of drafts with the same identifier are animated
-   * @param string $Text Text of the message to be sent, 1-4096 characters after entities parsing
+   * @param int $DaftId Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
+   * @param string|null $Text Text of the message to be sent, 0-4096 characters after entities parsing. Pass an empty text to show a “Thinking…” placeholder.
    * @param int|null $Thread Unique identifier for the target message thread
    * @param TgParseMode|null $ParseMode Mode for parsing entities in the message text. See formatting options for more details.
    * @param TblEntities|null $Entities A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
-   * @return true
+   * @param bool $CanStop Pass True to show the user a button to stop further drafts. The bot will receive an Update “stopped_message_generation” if the user presses the button.
+   * @param bool $KeepStop Pass True to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message.
+   * @return true Returns True on success
    * @throws TblException
    * @link https://core.telegram.org/bots/api#sendmessagedraft
    */
   public function DraftSend(
     int $Chat,
     int $DaftId,
-    string $Text,
+    string|null $Text = null,
     int|null $Thread = null,
+    bool $CanStop = false,
+    bool $KeepStop = false,
     TgParseMode|null $ParseMode = null,
     TblEntities|null $Entities = null
   ):true{
-    if(mb_strlen(strip_tags($Text)) > TgLimits::Text):
-      throw new TblException(
-        TblError::LimitText,
-        'Text exceed ' . TgLimits::Text . ' characters'
-      );
-    endif;
     if($DaftId < 1):
       throw new TblException(
         TgError::DraftId,
@@ -134,7 +132,21 @@ trait TblTextTrait{
     $param['chat_id'] = $Chat;
     $param['message_thread_id'] = $Thread;
     $param['draft_id'] = $DaftId;
-    $param['text'] = $Text;
+    if(empty($Text) === false):
+      $param['text'] = $Text;
+      if(mb_strlen(strip_tags($Text)) > TgLimits::Text):
+        throw new TblException(
+          TblError::LimitText,
+          'Text exceed ' . TgLimits::Text . ' characters'
+        );
+      endif;
+    endif;
+    if($CanStop):
+      $param['can_stop'] = true;
+    endif;
+    if($KeepStop):
+      $param['keep_on_stop'] = true;
+    endif;
     //Similarity code: TgParseMode
     if($Entities instanceof TblEntities):
       $param['entities'] = $Entities->ToArray();
