@@ -1,7 +1,4 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgObjects;
 use ProtocolLive\TelegramBotLibrary\TgAuxiliary\{
   TgEntity,
@@ -17,8 +14,10 @@ use ProtocolLive\TelegramBotLibrary\TgInterfaces\{
 
 /**
  * This object contains information about a poll.
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#poll
- * @version 2026.04.30.00
+ * @version 2026.12.03.00
  */
 readonly class TgPoll
 implements TgEventInterface,
@@ -85,6 +84,15 @@ TgMessageInterface{
    * Special entities like usernames, URLs, bot commands, etc. that appear in the description
    */
   public array $DescriptionEntities;
+  /**
+   * A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which users can vote in the poll. The country code “FT” is used for users with anonymous numbers. If omitted, then users from any country can participate in the poll.
+   * @var string[]
+   */
+  public array $Countries;
+  /**
+   * If voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
+   */
+  public bool $MembersOnly;
 
   public function __construct(
     array $Data
@@ -107,6 +115,8 @@ TgMessageInterface{
     $this->Explanation = $pointer['explanation'] ?? null;
     $this->Description = $pointer['description'] ?? null;
     $this->Revote = $pointer['allows_revoting'] ?? false;
+    $this->Countries = $pointer['country_codes'] ?? [];
+    $this->MembersOnly = $pointer['members_only'] ?? false;
 
     foreach($pointer['options'] as &$option):
       $option = new TgPollOption($option);

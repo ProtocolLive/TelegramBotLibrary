@@ -21,7 +21,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\TgReplyParams;
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.27.00
+ * @version 2026.11.29.00
  */
 trait TblPollTrait{
   /**
@@ -54,6 +54,8 @@ trait TblPollTrait{
    * @param bool $AddOptions If answer options can be added to the poll after creation; not supported for anonymous polls and quizzes
    * @param bool $HideResultsUntilCloses If poll results must be shown only after the poll closes
    * @param string $Description Description of the poll to be sent, 0-1024 characters after entities parsing
+   * @param string[] $Countries A JSON-serialized list of 0-12 two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which users can vote in the poll; for channel chats only. Use “FT” as a country code to allow users with anonymous numbers to vote. If omitted or empty, then users from any country can participate in the poll.
+   * @param bool $MembersOnly If voting is limited to users who have been members of the chat where the poll is being sent for more than 24 hours; for channel chats only
    * @return TgPoll The sent Message is returned.
    * @throws TblException
    * @link https://core.telegram.org/bots/api#sendpoll
@@ -79,6 +81,8 @@ trait TblPollTrait{
     bool $Revote = false,
     bool $Shuffle = false,
     bool $AddOptions = false,
+    array $Countries = [],
+    bool $MembersOnly = false,
     string|null $Description = null,
     TgParseMode|null $DescriptionParseMode = null,
     TblEntities|null $DescriptionEntities = null,
@@ -162,6 +166,9 @@ trait TblPollTrait{
     if($CorrectOptions !== []):
       $param['correct_option_ids'] = $CorrectOptions;
     endif;
+    if($Countries !== []):
+      $param['country_codes'] = $Countries;
+    endif;
     if($Explanation !== null):
       $param['explanation'] = $Explanation;
       //Similarity code: TgParseMode
@@ -182,6 +189,9 @@ trait TblPollTrait{
     endif;
     if($Closed):
       $param['is_closed'] = true;
+    endif;
+    if($MembersOnly):
+      $param['members_only'] = true;
     endif;
     if($DisableNotification):
       $param['disable_notification'] = true;
