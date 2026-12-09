@@ -17,14 +17,13 @@ use ProtocolLive\TelegramBotLibrary\TgInterfaces\{
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
  * @link https://core.telegram.org/bots/api#video
- * @version 2026.11.28.00
+ * @version 2026.12.09.00
  */
 readonly class TgVideo
 extends TgCaptionable
 implements TgEventInterface,
 TgForwadableInterface,
 TgMessageInterface,
-TgPaidMediaInterface,
 TgPollMediaInterface{
   /**
    * Can be null in case of command or external reply
