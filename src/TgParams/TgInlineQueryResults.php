@@ -1,12 +1,11 @@
 <?php
-//Protocol Corporation Ltda.
-//https://github.com/ProtocolLive/TelegramBotLibrary
-
 namespace ProtocolLive\TelegramBotLibrary\TgParams;
 use ProtocolLive\TelegramBotLibrary\TgInterfaces\TgInlineQueryInterface;
 
 /**
- * @version 2024.11.23.00
+ * @author Protocol Corporation Ltda.
+ * @link https://github.com/ProtocolLive/TelegramBotLibrary
+ * @version 2026.12.22.00
  */
 final class TgInlineQueryResults{
   private array $Results = [];
@@ -14,7 +13,7 @@ final class TgInlineQueryResults{
   public function __construct(
     TgInlineQueryInterface|null $Result = null
   ){
-    if($Result !== null):
+    if($Result instanceof TgInlineQueryInterface):
       $this->Add($Result);
     endif;
   }

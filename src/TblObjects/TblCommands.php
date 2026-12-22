@@ -5,7 +5,7 @@
 namespace ProtocolLive\TelegramBotLibrary\TblObjects;
 
 /**
- * @version 2026.07.14.01
+ * @version 2026.12.22.00
  */
 final class TblCommands{
   private array $Commands = [];
@@ -53,11 +53,11 @@ final class TblCommands{
   ):array|TblCommand|null{
     if($Command === null):
       return $this->Commands;
-    elseif(isset($this->Commands[$Command])):
-      return clone $this->Commands[$Command];
-    else:
-      return null;
     endif;
+    if(isset($this->Commands[$Command])):
+      return clone $this->Commands[$Command];
+    endif;
+    return null;
   }
 
   public function Merge(

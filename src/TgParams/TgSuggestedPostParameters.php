@@ -9,7 +9,7 @@ use ProtocolLive\TelegramBotLibrary\TgEnums\TgCurrencies;
  * Contains parameters of a post that is being suggested by the bot.
  * @link https://core.telegram.org/bots/api#suggestedpostparameters
  * @link https://core.telegram.org/bots/api#suggestedpostprice
- * @version 2025.08.16.00
+ * @version 2026.12.22.00
  */
 final class TgSuggestedPostParameters{
   /**
@@ -25,7 +25,7 @@ final class TgSuggestedPostParameters{
 
   public function ToArray():array{
     $param = [];
-    if($this->Currency !== null):
+    if($this->Currency instanceof TgCurrencies):
       $param['price']['currency'] = $this->Currency->value;
     endif;
     if($this->Amount !== null):

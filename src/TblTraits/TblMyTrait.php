@@ -6,7 +6,6 @@ namespace ProtocolLive\TelegramBotLibrary\TblTraits;
 use CURLFile;
 use ProtocolLive\TelegramBotLibrary\TblObjects\{
   TblCommands,
-  TblDefaultPerms,
   TblException
 };
 use ProtocolLive\TelegramBotLibrary\TgEnums\{
@@ -23,7 +22,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
 };
 
 /**
- * @version 2026.12.22.00
+ * @version 2026.12.22.01
  */
 trait TblMyTrait{
   /**
@@ -41,7 +40,7 @@ trait TblMyTrait{
     int|null $User = null
   ):bool{
     $param = [];
-    if($Scope !== null):
+    if($Scope instanceof TgCmdScope):
       $param['scope']['type'] = $Scope->value;
       if($Scope === TgCmdScope::Chat
       or $Scope === TgCmdScope::GroupAdmins
@@ -52,7 +51,7 @@ trait TblMyTrait{
         $param['scope']['user_id'] = $User;
       endif;
     endif;
-    if($Language !== null):
+    if($Language instanceof TgLanguages):
       $param['language_code'] = $Language->value;
     endif;
     return $this->ServerMethod(TgMethods::CommandsDel, $param);
@@ -74,7 +73,7 @@ trait TblMyTrait{
     int|null $User = null
   ):TblCommands{
     $param = [];
-    if($Scope !== null):
+    if($Scope instanceof TgCmdScope):
       $param['scope']['type'] = $Scope->value;
       if($Scope === TgCmdScope::Chat
       or $Scope === TgCmdScope::GroupAdmins
@@ -91,9 +90,8 @@ trait TblMyTrait{
     $return = $this->ServerMethod(TgMethods::CommandsGet, $param);
     if($return === []):
       return new TblCommands;
-    else:
-      return new TblCommands($return);
     endif;
+    return new TblCommands($return);
   }
 
   /**
@@ -113,7 +111,7 @@ trait TblMyTrait{
     int|null $User = null
   ):bool{
     $param['commands'] = $Commands->ToArray();
-    if($Scope !== null):
+    if($Scope instanceof TgCmdScope):
       $param['scope']['type'] = $Scope->value;
       if($Scope === TgCmdScope::Chat
       or $Scope === TgCmdScope::GroupAdmins
@@ -124,7 +122,7 @@ trait TblMyTrait{
         $param['scope']['user_id'] = $User;
       endif;
     endif;
-    if($Language !== null):
+    if($Language instanceof TgLanguages):
       $param['language_code'] = $Language->value;
     endif;
     return $this->ServerMethod(TgMethods::CommandsSet, $param);
@@ -141,7 +139,7 @@ trait TblMyTrait{
     TgLanguages|null $Language = null
   ):string{
     $params = [];
-    if($Language !== null):
+    if($Language instanceof TgLanguages):
       $params['language_code'] = $Language->value;
     endif;
     $return = $this->ServerMethod(TgMethods::DescriptionGet, $params);
@@ -170,7 +168,7 @@ trait TblMyTrait{
       endif;
       $params['description'] = $Description;
     endif;
-    if($Language !== null):
+    if($Language instanceof TgLanguages):
       $params['language_code'] = $Language->value;
     endif;
     return $this->ServerMethod(TgMethods::DescriptionSet, $params);
@@ -187,7 +185,7 @@ trait TblMyTrait{
     TgLanguages|null $Language = null
   ):string{
     $params = [];
-    if($Language !== null):
+    if($Language instanceof TgLanguages):
       $params['language_code'] = $Language->value;
     endif;
     $return = $this->ServerMethod(TgMethods::DescriptionShortGet, $params);
@@ -216,7 +214,7 @@ trait TblMyTrait{
       endif;
       $params['short_description'] = $Description;
     endif;
-    if($Language !== null):
+    if($Language instanceof TgLanguages):
       $params['language_code'] = $Language->value;
     endif;
     return $this->ServerMethod(TgMethods::DescriptionShortSet, $params);

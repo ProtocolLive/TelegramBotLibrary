@@ -19,7 +19,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.12.22.00
+ * @version 2026.12.22.01
  */
 trait TblEditTrait{
   /**
@@ -92,7 +92,7 @@ trait TblEditTrait{
     $param['receiver_user_id'] = $User;
     $param['ephemeral_message_id'] = $Id;
     TgCaptionable::Build(get_defined_vars(), $param);
-    if($Markup !== null):
+    if($Markup instanceof TblMarkup):
       $param['reply_markup'] = $Markup->ToArray();
     endif;
     return parent::ServerMethod(TgMethods::CaptionEditEphemeral, $param);
@@ -125,15 +125,14 @@ trait TblEditTrait{
     if(empty($BusinessId) === false):
       $param['business_connection_id'] = $BusinessId;
     endif;
-    if($Markup !== null):
+    if($Markup instanceof TblMarkup):
       $param['reply_markup'] = $Markup->ToArray();
     endif;
     $return = $this->ServerMethod(TgMethods::MarkupEdit, $param);
-    if($return === true):
-      return $return;
-    else:
-      return parent::DetectMessageEdited($return);
+    if($return):
+      return true;
     endif;
+    return parent::DetectMessageEdited($return);
   }
 
   /**
@@ -154,7 +153,7 @@ trait TblEditTrait{
     $param['chat_id'] = $Chat;
     $param['user_id'] = $User;
     $param['message_id'] = $Id;
-    if($Markup !== null):
+    if($Markup instanceof TblMarkup):
       $param['reply_markup'] = $Markup->ToArray();
     endif;
     return parent::ServerMethod(TgMethods::MarkupEditEphemeral, $param);
@@ -189,7 +188,7 @@ trait TblEditTrait{
       $param['business_connection_id'] = $BusinessId;
     endif;
     $param['media'] = $Media->ToArray();
-    if($Markup !== null):
+    if($Markup instanceof TblMarkup):
       $param['reply_markup'] = $Markup->ToArray();
     endif;
     $return = parent::ServerMethod(TgMethods::MediaEdit, $param);
@@ -220,7 +219,7 @@ trait TblEditTrait{
     $param['user_id'] = $User;
     $param['message_id'] = $Id;
     $param['media'] = $Media->ToArray();
-    if($Markup !== null):
+    if($Markup instanceof TblMarkup):
       $param['reply_markup'] = $Markup->ToArray();
     endif;
     return parent::ServerMethod(TgMethods::MediaEditEphemeral, $param);

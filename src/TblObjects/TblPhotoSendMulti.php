@@ -11,7 +11,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.28.00
+ * @version 2026.12.22.00
  */
 final class TblPhotoSendMulti
 extends TblServerMulti{
@@ -81,6 +81,7 @@ extends TblServerMulti{
       Photo: $Photo,
       Thread: $Thread,
       BusinessId: $BusinessId,
+      DirectTopic: $DirectTopic,
       Caption: $Caption,
       CaptionAbove: $CaptionAbove,
       ParseMode: $ParseMode,
@@ -88,11 +89,10 @@ extends TblServerMulti{
       DisableNotification: $DisableNotification,
       Protect: $Protect,
       Spoiler: $Spoiler,
+      AllowPaid: $AllowPaid,
       Reply: $Reply,
       Markup: $Markup,
-      Effect: $Effect,
-      AllowPaid: $AllowPaid,
-      DirectTopic: $DirectTopic
+      Effect: $Effect
     );
   }
 
@@ -158,6 +158,7 @@ extends TblServerMulti{
       Photo: $Photo,
       Thread: $Thread,
       BusinessId: $BusinessId,
+      DirectTopic: $DirectTopic,
       Caption: $Caption,
       CaptionAbove: $CaptionAbove,
       ParseMode: $ParseMode,
@@ -165,11 +166,10 @@ extends TblServerMulti{
       DisableNotification: $DisableNotification,
       Protect: $Protect,
       Spoiler: $Spoiler,
+      AllowPaid: $AllowPaid,
       Reply: $Reply,
       Markup: $Markup,
-      Effect: $Effect,
-      AllowPaid: $AllowPaid,
-      DirectTopic: $DirectTopic
+      Effect: $Effect
     );
   }
 
@@ -253,10 +253,10 @@ extends TblServerMulti{
     if($AllowPaid):
       $param['allow_paid_broadcast'] = true;
     endif;
-    if($Reply !== null):
+    if($Reply instanceof TgReplyParams):
       $param['reply_parameters'] = $Reply->ToArray();
     endif;
-    if($Markup !== null):
+    if($Markup instanceof TblMarkup):
       $param['reply_markup'] = $Markup->ToArray();
     endif;
     if($Effect !== null):
@@ -270,7 +270,7 @@ extends TblServerMulti{
     if($DirectTopic !== null):
       $param['direct_messages_topic_id'] = $DirectTopic;
     endif;
-    if($SuggestedPost !== null):
+    if($SuggestedPost instanceof TgSuggestedPostParameters):
       $param['suggested_post_parameters'] = $SuggestedPost->ToArray();
     endif;
     if($EphemeralUser > 0):

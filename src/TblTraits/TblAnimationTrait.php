@@ -22,7 +22,7 @@ use ProtocolLive\TelegramBotLibrary\TgParams\{
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.28.00
+ * @version 2026.12.22.00
  */
 trait TblAnimationTrait{
   /**
@@ -118,10 +118,10 @@ trait TblAnimationTrait{
     if($Protect):
       $param['protect_content'] = true;
     endif;
-    if($Reply !== null):
+    if($Reply instanceof TgReplyParams):
       $param['reply_parameters'] = $Reply->ToArray();
     endif;
-    if($Markup !== null):
+    if($Markup instanceof TblMarkup):
       $param['reply_markup'] = $Markup->ToArray();
     endif;
     if($Effect !== null):
@@ -130,7 +130,7 @@ trait TblAnimationTrait{
     if($DirectTopic !== null):
       $param['direct_messages_topic_id'] = $DirectTopic;
     endif;
-    if($SuggestedPost !== null):
+    if($SuggestedPost instanceof TgSuggestedPostParameters):
       $param['suggested_post_parameters'] = $SuggestedPost->ToArray();
     endif;
     if($EphemeralUser > 0):

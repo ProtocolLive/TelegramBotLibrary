@@ -8,7 +8,7 @@ use ProtocolLive\TelegramBotLibrary\TgEnums\TgInlineKeyboardStyle;
 use ProtocolLive\TelegramBotLibrary\TgObjects\TgLimits;
 
 /**
- * @version 2026.11.17.00
+ * @version 2026.12.22.00
  */
 class TblMarkupInline
 extends TblMarkup{
@@ -116,7 +116,7 @@ extends TblMarkup{
     if(empty($Emoji) === false):
       $this->Pointer[$Line][$Column]['icon_custom_emoji_id'] = $Emoji;
     endif;
-    if($Style !== null):
+    if($Style instanceof TgInlineKeyboardStyle):
       $this->Pointer[$Line][$Column]['style'] = $Style->value;
     endif;
     ksort($this->Pointer);
@@ -163,7 +163,6 @@ extends TblMarkup{
 
   /**
    * To send a Pay button. NOTE: This type of button must always be the first button in the first row and can only be used in invoice messages.
-   * @return bool
    * @link https://core.telegram.org/bots/api#inlinekeyboardbutton
    */
   public function ButtonPay(
@@ -171,12 +170,12 @@ extends TblMarkup{
     int $Column,
     string $Text
   ):bool{
-    if($Line === 0 and $Column === 0):
+    if($Line === 0
+    and $Column === 0):
       $this->Pointer[$Line][$Column]['text'] = $Text;
       $this->Pointer[$Line][$Column]['pay'] = true;
       return true;
-    else:
-      return false;
     endif;
+    return false;
   }
 }

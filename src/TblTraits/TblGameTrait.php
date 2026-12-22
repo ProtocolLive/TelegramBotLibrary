@@ -15,7 +15,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
 use ProtocolLive\TelegramBotLibrary\TgParams\TgReplyParams;
 
 /**
- * @version 2026.01.05.00
+ * @version 2026.12.22.00
  */
 trait TblGameTrait{
   /**
@@ -63,10 +63,10 @@ trait TblGameTrait{
     if($AllowPaid):
       $param['allow_paid_broadcast'] = true;
     endif;
-    if($Reply !== null):
+    if($Reply instanceof TgReplyParams):
       $param['reply_markup'] = $Reply->ToArray();
     endif;
-    if($Markup !== null):
+    if($Markup instanceof TblMarkup):
       $param['reply_markup'] = $Markup->ToArray();
     endif;
     if($Effect !== null):
@@ -144,8 +144,7 @@ trait TblGameTrait{
     $return = $this->ServerMethod(TgMethods::GameScoreSet, $param);
     if($return):
       return true;
-    else:
-      return new TgGame($return);
     endif;
+    return new TgGame($return);
   }
 }
