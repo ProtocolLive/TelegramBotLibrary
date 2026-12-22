@@ -23,7 +23,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\{
 };
 
 /**
- * @version 2026.02.10.00
+ * @version 2026.12.22.00
  */
 trait TblMyTrait{
   /**
@@ -325,9 +325,9 @@ trait TblMyTrait{
   }
 
   /**
-   * Use this method to get the current default administrator rights of the bot.
-   * @param TblDefaultPerms $Type Pass Channels to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned.
-   * @return mixed Returns TgPermAdmin on success.
+   * Use this method to get the current default administrator rights of the bot
+   * @param bool $Channels Pass True to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.
+   * @return mixed Returns TgPermAdmin on success
    * @throws TblException
    * @link https://core.telegram.org/bots/api#getmydefaultadministratorrights
    */
