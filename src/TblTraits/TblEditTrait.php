@@ -19,7 +19,7 @@ use ProtocolLive\TelegramBotLibrary\TgObjects\TgCaptionable;
 /**
  * @author Protocol Corporation Ltda.
  * @link https://github.com/ProtocolLive/TelegramBotLibrary
- * @version 2026.11.28.01
+ * @version 2026.12.22.00
  */
 trait TblEditTrait{
   /**
@@ -204,7 +204,7 @@ trait TblEditTrait{
    * @param int|string $Chat Unique identifier for the target chat or username of the target supergroup in the format @username
    * @param int $User Identifier of the user who received the message
    * @param int $Id Identifier of the ephemeral message to edit
-   * @param TblMedia $Media A JSON-serialized object for the new media content of the message. A new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL.
+   * @param TgInputMediaInterface $Media A JSON-serialized object for the new media content of the message. A new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL.
    * @param TblMarkup $Markup A JSON-serialized object for an inline keyboard
    * @return true On success, True is returned
    * @link https://core.telegram.org/bots/api#editephemeralmessagemedia
@@ -213,7 +213,7 @@ trait TblEditTrait{
     int|string $Chat,
     int $User,
     int $Id,
-    TblMedia $Media,
+    TgInputMediaInterface $Media,
     TblMarkup|null $Markup = null
   ):true{
     $param['chat_id'] = $Chat;
